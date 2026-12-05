@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rung Chuông Vàng</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-option: #263349;
+      --bg-option-hover: #31415c;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --gold-dim: rgba(245, 158, 11, 0.16);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.18);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.18);
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #311042 0%, #0f172a 45%, #090d16 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      transition: filter 0.15s ease;
+    }
+
+    body.screen-hype {
+      animation: hypeBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.screen-oof {
+      animation: oofTilt 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes hypeBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.018) rotate(-0.6deg); }
+      70% { transform: scale(0.992) rotate(0.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes oofTilt {
+      0% { transform: translate(0, 0) rotate(0deg); filter: saturate(1); }
+      20% { transform: translate(-8px, 3px) rotate(-1.6deg); filter: saturate(1.8) hue-rotate(-25deg); }
+      45% { transform: translate(8px, -3px) rotate(1.5deg); }
+      70% { transform: translate(-5px, 2px) rotate(-0.8deg); }
+      100% { transform: translate(0, 0) rotate(0deg); filter: saturate(1); }
+    }
+
+    .bg-emojis {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.16;
+    }
+
+    .bg-emoji {
+      position: absolute;
+      font-size: 28px;
+      animation: floatChaos linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatChaos {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.9); }
+      50% { transform: translateY(50vh) rotate(180deg) scale(1.2); }
+      100% { transform: translateY(-15vh) rotate(360deg) scale(0.9); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Small tool menu trigger */
+    .tool-trigger {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .tool-trigger:hover {
+      color: var(--gold-bright);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(30, 41, 59, 1);
+      transform: scale(1.06);
+    }
+
+    .tool-trigger.active {
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    /* Tool menu popover */
+    .tool-menu {
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      z-index: 50;
+      width: 280px;
+      background: #1a2436;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tool-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tool-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .tool-select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 13px;
+      max-width: 155px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .tool-select:focus {
+      border-color: var(--gold);
+    }
+
+    .tool-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-option);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .tool-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tool-btn.gold {
+      background: var(--gold-dim);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--gold-bright);
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--gold);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    /* Main stage */
+    .stage {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header: Bell + Progress */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 4px;
+    }
+
+    .bell-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bell-svg {
+      width: 38px;
+      height: 38px;
+      transform-origin: 50% 10%;
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35));
+    }
+
+    .bell-svg.ringing {
+      animation: bellRing 0.75s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes bellRing {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-16deg); }
+      45% { transform: rotate(12deg); }
+      60% { transform: rotate(-10deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hud-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill.score {
+      color: var(--gold-bright);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .hud-pill.score.bump {
+      transform: scale(1.2) rotate(-3deg);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.65);
+    }
+
+    .hud-pill.streak {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(236, 72, 153, 0.25));
+      border-color: rgba(249, 115, 22, 0.6);
+      color: #fdba74;
+      animation: streakWiggle 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes streakWiggle {
+      from { transform: rotate(-2deg) scale(1); }
+      to { transform: rotate(2deg) scale(1.06); }
+    }
+
+    /* Gamified score & meme emoji explosion */
+    .score-burst {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-burst-emoji {
+      font-size: 52px;
+      line-height: 1;
+      animation: emojiSpinPop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .score-burst-text {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fde047, #f97316, #ec4899, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+      animation: scorePop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards, rainbowSlide 0.8s linear infinite;
+    }
+
+    .oof-burst-text {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fca5a5;
+      text-shadow: 0 0 18px rgba(239, 68, 68, 0.85), 0 4px 10px rgba(0, 0, 0, 0.7);
+      animation: oofDrop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rainbowSlide {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes emojiSpinPop {
+      0% { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+      30% { opacity: 1; transform: scale(1.35) rotate(14deg); }
+      65% { opacity: 1; transform: scale(1.05) rotate(-8deg); }
+      100% { opacity: 0; transform: translateY(-54px) scale(0.8) rotate(20deg); }
+    }
+
+    @keyframes oofDrop {
+      0% { opacity: 0; transform: scale(0.4) rotate(12deg); }
+      25% { opacity: 1; transform: scale(1.25) rotate(-10deg); }
+      100% { opacity: 0; transform: translateY(46px) scale(0.85) rotate(18deg); }
+    }
+
+    .score-burst-ring {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-bright);
+      box-shadow: 0 0 20px rgba(253, 224, 71, 0.7);
+      animation: ringExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .score-burst-ring.second {
+      border-color: var(--green);
+      animation-delay: 0.08s;
+    }
+
+    @keyframes scorePop {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.35);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.25);
+      }
+      45% {
+        opacity: 1;
+        transform: translateY(-24px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-76px) scale(0.92);
+      }
+    }
+
+    @keyframes ringExpand {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(5.2);
+      }
+    }
+
+    /* Timer bar */
+    .timer-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .timer-track.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: 999px;
+      transform-origin: left center;
+      transition: background 0.3s ease;
+    }
+
+    .timer-fill.danger {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    /* Question card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      animation: cardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card.shake {
+      animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .category {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .timer-text {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .timer-text.danger {
+      color: var(--red);
+      animation: pulse 0.7s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .question-text {
+      font-size: clamp(20px, 2.8vw, 25px);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    /* Options grid */
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .option {
+      background: var(--bg-option);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.16s ease,
+                  border-color 0.16s ease,
+                  opacity 0.25s ease;
+      animation: optIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .option:nth-child(1) { animation-delay: 0.04s; }
+    .option:nth-child(2) { animation-delay: 0.09s; }
+    .option:nth-child(3) { animation-delay: 0.14s; }
+    .option:nth-child(4) { animation-delay: 0.19s; }
+
+    @keyframes optIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(245, 158, 11, 0.65);
+      transform: translateY(-4px) scale(1.02) rotate(-0.8deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .option:nth-child(even):hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.02) rotate(0.8deg);
+    }
+
+    .option:active:not(:disabled) {
+      transform: scale(0.95) rotate(0deg);
+    }
+
+    .card.redemption-card {
+      border: 2px solid #f97316;
+      box-shadow: 0 0 36px rgba(249, 115, 22, 0.32), 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(160deg, #27173a 0%, #1e293b 65%);
+    }
+
+    .category.redemption-badge {
+      background: linear-gradient(90deg, #f97316, #ec4899);
+      color: #fff;
+      animation: streakWiggle 0.55s ease-in-out infinite alternate;
+    }
+
+    .redemption-intro {
+      text-align: center;
+      align-items: center;
+      padding: 40px 28px;
+      border: 2px solid #f97316;
+      background: linear-gradient(160deg, #2b123f 0%, #1e293b 70%);
+      box-shadow: 0 0 42px rgba(249, 115, 22, 0.35);
+    }
+
+    .redemption-title {
+      font-size: 34px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fde047, #f97316, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: streakWiggle 0.45s ease-in-out infinite alternate;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option.eliminated {
+      opacity: 0.2;
+      pointer-events: none;
+      transform: scale(0.97);
+    }
+
+    .option.correct {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: #dcfce7;
+      animation: popCorrect 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popCorrect {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .option.wrong {
+      background: var(--red-dim);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: var(--gold-bright);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .option.correct .opt-key {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .option.wrong .opt-key {
+      background: var(--red);
+      color: #450a0a;
+    }
+
+    /* Footer actions */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 42px;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #0f172a;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+    }
+
+    .next-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .next-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Result screen */
+    .result-card {
+      text-align: center;
+      align-items: center;
+      padding: 40px 28px;
+    }
+
+    .result-bell {
+      width: 84px;
+      height: 84px;
+      animation: bellRing 1.1s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.5));
+    }
+
+    .result-score {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .result-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Confetti canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-emojis" id="bgEmojis"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- Small tool menu button -->
+  <button class="tool-trigger" id="toolTrigger" aria-label="Mở menu công cụ" title="Công cụ">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="18" x2="20" y2="18"></line>
+      <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+      <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+      <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
+    </svg>
+  </button>
+
+  <div class="tool-menu" id="toolMenu">
+    <div class="tool-row">
+      <span>Chủ đề</span>
+      <select class="tool-select" id="categorySelect"></select>
+    </div>
+
+    <div class="tool-row">
+      <span>Đếm ngược</span>
+      <select class="tool-select" id="timerSelect">
+        <option value="0">Tắt</option>
+        <option value="15">15 giây</option>
+        <option value="20" selected>20 giây</option>
+        <option value="30">30 giây</option>
+        <option value="45">45 giây</option>
+      </select>
+    </div>
+
+    <div class="tool-row">
+      <span>Âm thanh</span>
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="tool-row">
+      <span>Tự chuyển câu</span>
+      <label class="switch">
+        <input type="checkbox" id="autoNextToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="tool-row">
+      <span>Redemption (Hồi sinh)</span>
+      <label class="switch">
+        <input type="checkbox" id="redemptionToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="tool-divider"></div>
+
+    <button class="tool-btn gold" id="btn5050">50:50 (Loại 2 đáp án sai)</button>
+    <button class="tool-btn" id="btnReveal">Hiện đáp án</button>
+    <button class="tool-btn" id="btnShuffle">Xáo trộn &amp; Làm lại</button>
+  </div>
+
+  <main class="stage">
+    <header class="header">
+      <div class="bell-wrap">
+        <svg class="bell-svg" id="bellIcon" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6C29.8 6 28 7.8 28 10V12.5C19.5 14.3 14 21.8 14 31V42L9 48V51H55V48L50 42V31C50 21.8 44.5 14.3 36 12.5V10C36 7.8 34.2 6 32 6Z" fill="url(#bellGrad)" stroke="#fde047" stroke-width="2"/>
+          <path d="M25 51C25 54.9 28.1 58 32 58C35.9 58 39 54.9 39 51H25Z" fill="#d97706"/>
+          <defs>
+            <linearGradient id="bellGrad" x1="16" y1="8" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fde047"/>
+              <stop offset="1" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill streak" id="streakPill" style="display:none">🔥 0</div>
+        <div class="hud-pill" id="progressPill">0 / 0</div>
+        <div class="hud-pill score" id="scorePill">0 điểm</div>
+      </div>
+    </header>
+
+    <div class="timer-track" id="timerTrack">
+      <div class="timer-fill" id="timerFill"></div>
+    </div>
+
+    <section id="cardContainer"></section>
+  </main>
+
+  <script>
+    const FALLBACK_QUESTIONS = [{"id": 1, "category": "Lịch sử Việt Nam", "question": "Vị vua nào đã dời đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long vào năm 1010?", "options": {"A": "Đinh Tiên Hoàng", "B": "Lê Đại Hành", "C": "Lý Thái Tổ", "D": "Trần Thái Tông"}, "answer": "C"}, {"id": 2, "category": "Địa lý Việt Nam", "question": "Đỉnh núi nào được mệnh danh là 'Nóc nhà Đông Dương'?", "options": {"A": "Đỉnh Bà Đen", "B": "Đỉnh Fansipan", "C": "Đỉnh Langbiang", "D": "Đỉnh Ngọc Linh"}, "answer": "B"}, {"id": 3, "category": "Khoa học Tự nhiên", "question": "Hành tinh nào nằm gần Mặt Trời nhất trong Hệ Mặt Trời?", "options": {"A": "Sao Kim", "B": "Sao Hỏa", "C": "Sao Thủy", "D": "Sao Mộc"}, "answer": "C"}, {"id": 4, "category": "Văn học", "question": "Tác phẩm 'Dế Mèn phiêu lưu ký' là của nhà văn nào?", "options": {"A": "Tô Hoài", "B": "Nam Cao", "C": "Nguyễn Nhật Ánh", "D": "Võ Quảng"}, "answer": "A"}, {"id": 5, "category": "Sinh học", "question": "Quá trình cây xanh sử dụng ánh sáng mặt trời để tổng hợp chất hữu cơ từ khí cacbonic và nước được gọi là gì?", "options": {"A": "Hô hấp", "B": "Thoát hơi nước", "C": "Quang hợp", "D": "Trao đổi chất"}, "answer": "C"}, {"id": 6, "category": "Văn hóa - Xã hội", "question": "Di sản văn hóa phi vật thể 'Nhã nhạc cung đình Huế' thuộc loại hình nghệ thuật nào?", "options": {"A": "Âm nhạc truyền thống", "B": "Sân khấu dân gian", "C": "Nghệ thuật múa", "D": "Nghề thủ công"}, "answer": "A"}, {"id": 7, "category": "Toán học", "question": "Số nguyên tố chẵn duy nhất là số nào?", "options": {"A": "0", "B": "2", "C": "4", "D": "6"}, "answer": "B"}, {"id": 8, "category": "Địa lý Thế giới", "question": "Châu lục nào có diện tích lớn nhất trên Trái Đất?", "options": {"A": "Châu Phi", "B": "Châu Mỹ", "C": "Châu Âu", "D": "Châu Á"}, "answer": "D"}, {"id": 9, "category": "Vật lý - Hóa học", "question": "Thành phần khí nào chiếm tỉ lệ cao nhất trong bầu khí quyển của Trái Đất?", "options": {"A": "Oxy (O2)", "B": "Cacbonic (CO2)", "C": "Nitơ (N2)", "D": "Hydro (H2)"}, "answer": "C"}, {"id": 10, "category": "Kiến thức chung", "question": "Ngày Quốc tế Thiếu nhi được tổ chức vào ngày nào hằng năm?", "options": {"A": "1/5", "B": "1/6", "C": "20/11", "D": "15/8 âm lịch"}, "answer": "B"}, {"id": 11, "category": "Lịch sử Việt Nam", "question": "Chiến thắng Điện Biên Phủ 'lừng lẫy năm châu, chấn động địa cầu' diễn ra vào năm nào?", "options": {"A": "1945", "B": "1950", "C": "1954", "D": "1975"}, "answer": "C"}, {"id": 12, "category": "Lịch sử Việt Nam", "question": "Ai là người lãnh đạo cuộc khởi nghĩa Lam Sơn chống quân Minh ở thế kỷ XV?", "options": {"A": "Lê Lợi", "B": "Nguyễn Trãi", "C": "Trần Hưng Đạo", "D": "Quang Trung"}, "answer": "A"}, {"id": 13, "category": "Lịch sử Việt Nam", "question": "Bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa được Hồ Chí Minh đọc vào ngày nào?", "options": {"A": "19/8/1945", "B": "2/9/1945", "C": "30/4/1945", "D": "7/5/1954"}, "answer": "B"}, {"id": 14, "category": "Địa lý Việt Nam", "question": "Tỉnh nào có diện tích tự nhiên lớn nhất Việt Nam?", "options": {"A": "Gia Lai", "B": "Đắk Lắk", "C": "Nghệ An", "D": "Thanh Hóa"}, "answer": "C"}, {"id": 15, "category": "Địa lý Việt Nam", "question": "Vịnh Hạ Long thuộc tỉnh nào của Việt Nam?", "options": {"A": "Hải Phòng", "B": "Quảng Ninh", "C": "Nam Định", "D": "Thái Bình"}, "answer": "B"}, {"id": 16, "category": "Địa lý Việt Nam", "question": "Đồng bằng sông Cửu Long còn được gọi là gì?", "options": {"A": "Đồng bằng Bắc Bộ", "B": "Đồng bằng Duyên hải miền Trung", "C": "Đồng bằng Nam Bộ", "D": "Tây Nguyên"}, "answer": "C"}, {"id": 17, "category": "Khoa học Tự nhiên", "question": "Hành tinh nào được gọi là 'Hành tinh Đỏ'?", "options": {"A": "Sao Kim", "B": "Sao Hỏa", "C": "Sao Thổ", "D": "Sao Hải Vương"}, "answer": "B"}, {"id": 18, "category": "Khoa học Tự nhiên", "question": "Đơn vị đo cường độ dòng điện trong hệ SI là gì?", "options": {"A": "Vôn (V)", "B": "Oát (W)", "C": "Ampe (A)", "D": "Ôm (Ω)"}, "answer": "C"}, {"id": 19, "category": "Văn học", "question": "Tác phẩm 'Truyện Kiều' là của đại thi hào nào?", "options": {"A": "Hồ Xuân Hương", "B": "Nguyễn Du", "C": "Nguyễn Đình Chiểu", "D": "Đoàn Thị Điểm"}, "answer": "B"}, {"id": 20, "category": "Văn học", "question": "Nhà thơ nào được mệnh danh là 'Bà chúa thơ Nôm'?", "options": {"A": "Đoàn Thị Điểm", "B": "Bà Huyện Thanh Quan", "C": "Hồ Xuân Hương", "D": "Nguyễn Khuyến"}, "answer": "C"}, {"id": 21, "category": "Sinh học", "question": "Cơ quan nào trong cơ thể người có chức năng bơm máu đi khắp cơ thể?", "options": {"A": "Phổi", "B": "Gan", "C": "Tim", "D": "Thận"}, "answer": "C"}, {"id": 22, "category": "Sinh học", "question": "Loài động vật nào sau đây thuộc lớp Thú (động vật có vú)?", "options": {"A": "Cá sấu", "B": "Cá voi", "C": "Đà điểu", "D": "Rắn"}, "answer": "B"}, {"id": 23, "category": "Văn hóa - Xã hội", "question": "Lễ hội Đền Hùng (Giỗ Tổ Hùng Vương) được tổ chức vào ngày nào theo âm lịch?", "options": {"A": "Mùng 10 tháng 3", "B": "Mùng 5 tháng 5", "C": "Rằm tháng 7", "D": "Rằm tháng Giêng"}, "answer": "A"}, {"id": 24, "category": "Văn hóa - Xã hội", "question": "Nhạc cụ nào sau đây là nhạc cụ truyền thống đặc trưng của Việt Nam?", "options": {"A": "Piano", "B": "Violin", "C": "Đàn tranh", "D": "Guitar"}, "answer": "C"}, {"id": 25, "category": "Toán học", "question": "Tổng các góc trong một tam giác bằng bao nhiêu độ?", "options": {"A": "90°", "B": "180°", "C": "270°", "D": "360°"}, "answer": "B"}, {"id": 26, "category": "Toán học", "question": "Số Pi (π) xấp xỉ bằng giá trị nào sau đây?", "options": {"A": "2,14", "B": "3,14", "C": "4,13", "D": "1,62"}, "answer": "B"}, {"id": 27, "category": "Địa lý Thế giới", "question": "Quốc gia nào có diện tích lớn nhất thế giới?", "options": {"A": "Trung Quốc", "B": "Hoa Kỳ", "C": "Canada", "D": "Nga"}, "answer": "D"}, {"id": 28, "category": "Địa lý Thế giới", "question": "Đại dương nào có diện tích lớn nhất trên Trái Đất?", "options": {"A": "Đại Tây Dương", "B": "Ấn Độ Dương", "C": "Thái Bình Dương", "D": "Bắc Băng Dương"}, "answer": "C"}, {"id": 29, "category": "Vật lý - Hóa học", "question": "Ký hiệu hóa học của nguyên tố Vàng là gì?", "options": {"A": "Ag", "B": "Au", "C": "Fe", "D": "Cu"}, "answer": "B"}, {"id": 30, "category": "Kiến thức chung", "question": "Biểu tượng năm vòng tròn đan xen là logo của tổ chức quốc tế nào?", "options": {"A": "Liên Hợp Quốc", "B": "FIFA", "C": "Ủy ban Olympic Quốc tế", "D": "WHO"}, "answer": "C"}, {"id": 31, "category": "Lịch sử Việt Nam", "question": "Cuộc khởi nghĩa Hai Bà Trưng nổ ra vào năm nào?", "options": {"A": "40", "B": "248", "C": "542", "D": "938"}, "answer": "A"}, {"id": 32, "category": "Lịch sử Việt Nam", "question": "Ngô Quyền đánh bại quân Nam Hán trên sông Bạch Đằng vào năm nào?", "options": {"A": "938", "B": "981", "C": "1077", "D": "1288"}, "answer": "A"}, {"id": 33, "category": "Lịch sử Việt Nam", "question": "Triều đại nào đã đặt tên nước ta là Đại Cồ Việt?", "options": {"A": "Nhà Ngô", "B": "Nhà Đinh", "C": "Nhà Lý", "D": "Nhà Trần"}, "answer": "B"}, {"id": 34, "category": "Lịch sử Việt Nam", "question": "Bài thơ 'Nam quốc sơn hà' gắn liền với cuộc kháng chiến chống quân Tống do ai chỉ huy?", "options": {"A": "Lê Hoàn", "B": "Lý Thường Kiệt", "C": "Trần Hưng Đạo", "D": "Nguyễn Huệ"}, "answer": "B"}, {"id": 35, "category": "Lịch sử Việt Nam", "question": "Hội nghị Diên Hồng được tổ chức dưới triều đại nào?", "options": {"A": "Nhà Lý", "B": "Nhà Trần", "C": "Nhà Hồ", "D": "Nhà Hậu Lê"}, "answer": "B"}, {"id": 36, "category": "Lịch sử Việt Nam", "question": "Người anh hùng áo vải Quang Trung – Nguyễn Huệ đại phá quân Thanh vào dịp nào?", "options": {"A": "Tết Kỷ Dậu 1789", "B": "Tết Mậu Thân 1968", "C": "Mùa thu năm 1945", "D": "Mùa xuân năm 1428"}, "answer": "A"}, {"id": 37, "category": "Lịch sử Việt Nam", "question": "Nhà Nguyễn chọn kinh đô ở đâu?", "options": {"A": "Thăng Long", "B": "Hoa Lư", "C": "Phú Xuân (Huế)", "D": "Cổ Loa"}, "answer": "C"}, {"id": 38, "category": "Lịch sử Việt Nam", "question": "Chiến dịch Hồ Chí Minh toàn thắng, giải phóng hoàn toàn miền Nam diễn ra vào ngày nào?", "options": {"A": "30/4/1975", "B": "2/9/1945", "C": "7/5/1954", "D": "19/5/1941"}, "answer": "A"}, {"id": 39, "category": "Lịch sử Việt Nam", "question": "Ai là vị Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam?", "options": {"A": "Nguyễn Ái Quốc", "B": "Trần Phú", "C": "Lê Hồng Phong", "D": "Hà Huy Tập"}, "answer": "B"}, {"id": 40, "category": "Lịch sử Việt Nam", "question": "Quốc hiệu 'Việt Nam' lần đầu tiên xuất hiện chính thức dưới triều vua nào?", "options": {"A": "Lý Thái Tổ", "B": "Lê Thánh Tông", "C": "Gia Long", "D": "Minh Mạng"}, "answer": "C"}, {"id": 41, "category": "Lịch sử Việt Nam", "question": "Thành Cổ Loa là kinh đô của nhà nước nào trong lịch sử Việt Nam?", "options": {"A": "Văn Lang", "B": "Âu Lạc", "C": "Vạn Xuân", "D": "Đại Việt"}, "answer": "B"}, {"id": 42, "category": "Lịch sử Việt Nam", "question": "Ai là người đã viết 'Bình Ngô đại cáo'?", "options": {"A": "Lê Lợi", "B": "Nguyễn Trãi", "C": "Chu Văn An", "D": "Trương Hán Siêu"}, "answer": "B"}, {"id": 43, "category": "Địa lý Việt Nam", "question": "Con sông nào dài nhất chảy trên lãnh thổ Việt Nam?", "options": {"A": "Sông Hồng", "B": "Sông Đà", "C": "Sông Đồng Nai", "D": "Sông Mê Kông"}, "answer": "C"}, {"id": 44, "category": "Địa lý Việt Nam", "question": "Đảo nào có diện tích lớn nhất Việt Nam?", "options": {"A": "Cát Bà", "B": "Phú Quốc", "C": "Lý Sơn", "D": "Côn Đảo"}, "answer": "B"}, {"id": 45, "category": "Địa lý Việt Nam", "question": "Việt Nam nằm ở múi giờ thứ mấy theo giờ quốc tế (UTC)?", "options": {"A": "UTC+6", "B": "UTC+7", "C": "UTC+8", "D": "UTC+9"}, "answer": "B"}, {"id": 46, "category": "Địa lý Việt Nam", "question": "Đèo Hải Vân nằm giữa hai tỉnh, thành nào?", "options": {"A": "Quảng Bình và Quảng Trị", "B": "Thừa Thiên Huế và Đà Nẵng", "C": "Đà Nẵng và Quảng Nam", "D": "Phú Yên và Khánh Hòa"}, "answer": "B"}, {"id": 47, "category": "Địa lý Việt Nam", "question": "Hồ nước ngọt tự nhiên lớn nhất Việt Nam là hồ nào?", "options": {"A": "Hồ Tây", "B": "Hồ Ba Bể", "C": "Hồ Dầu Tiếng", "D": "Hồ Lak"}, "answer": "B"}, {"id": 48, "category": "Địa lý Việt Nam", "question": "Việt Nam có đường biên giới trên đất liền tiếp giáp với những quốc gia nào?", "options": {"A": "Trung Quốc, Lào, Campuchia", "B": "Trung Quốc, Thái Lan, Lào", "C": "Lào, Campuchia, Thái Lan", "D": "Trung Quốc, Campuchia, Myanmar"}, "answer": "A"}, {"id": 49, "category": "Địa lý Việt Nam", "question": "Thành phố nào được mệnh danh là 'Thành phố Hoa Phượng Đỏ'?", "options": {"A": "Hà Nội", "B": "Hải Phòng", "C": "Đà Nẵng", "D": "Cần Thơ"}, "answer": "B"}, {"id": 50, "category": "Địa lý Việt Nam", "question": "Hang động tự nhiên lớn nhất thế giới Sơn Đoòng nằm ở tỉnh nào của Việt Nam?", "options": {"A": "Ninh Bình", "B": "Quảng Bình", "C": "Quảng Ninh", "D": "Hà Giang"}, "answer": "B"}, {"id": 51, "category": "Địa lý Việt Nam", "question": "Cực Bắc trên đất liền của Việt Nam thuộc tỉnh nào?", "options": {"A": "Cao Bằng", "B": "Lạng Sơn", "C": "Hà Giang", "D": "Lào Cai"}, "answer": "C"}, {"id": 52, "category": "Địa lý Việt Nam", "question": "Cao nguyên nào nổi tiếng với thành phố Đà Lạt?", "options": {"A": "Cao nguyên Mộc Châu", "B": "Cao nguyên Lâm Viên", "C": "Cao nguyên Đắk Lắk", "D": "Cao nguyên Pleiku"}, "answer": "B"}, {"id": 53, "category": "Địa lý Thế giới", "question": "Thủ đô của nước Úc (Australia) là thành phố nào?", "options": {"A": "Sydney", "B": "Melbourne", "C": "Canberra", "D": "Perth"}, "answer": "C"}, {"id": 54, "category": "Địa lý Thế giới", "question": "Dòng sông nào dài nhất thế giới?", "options": {"A": "Sông Amazon", "B": "Sông Nin", "C": "Sông Dương Tử", "D": "Sông Mississippi"}, "answer": "B"}, {"id": 55, "category": "Địa lý Thế giới", "question": "Sa mạc nóng lớn nhất thế giới là sa mạc nào?", "options": {"A": "Gobi", "B": "Kalahari", "C": "Sahara", "D": "Atacama"}, "answer": "C"}, {"id": 56, "category": "Địa lý Thế giới", "question": "Quốc gia nào có dân số đông nhất thế giới hiện nay?", "options": {"A": "Trung Quốc", "B": "Ấn Độ", "C": "Hoa Kỳ", "D": "Indonesia"}, "answer": "B"}, {"id": 57, "category": "Địa lý Thế giới", "question": "Ngọn núi cao nhất thế giới Everest nằm trên dãy núi nào?", "options": {"A": "Andes", "B": "Alps", "C": "Himalaya", "D": "Rocky"}, "answer": "C"}, {"id": 58, "category": "Địa lý Thế giới", "question": "Thủ đô của Nhật Bản là thành phố nào?", "options": {"A": "Osaka", "B": "Kyoto", "C": "Tokyo", "D": "Yokohama"}, "answer": "C"}, {"id": 59, "category": "Địa lý Thế giới", "question": "Kênh đào Panama nối liền hai đại dương nào?", "options": {"A": "Ấn Độ Dương và Thái Bình Dương", "B": "Đại Tây Dương và Thái Bình Dương", "C": "Đại Tây Dương và Ấn Độ Dương", "D": "Bắc Băng Dương và Đại Tây Dương"}, "answer": "B"}, {"id": 60, "category": "Địa lý Thế giới", "question": "Quốc gia nào được mệnh danh là 'Xứ sở Kim Chi'?", "options": {"A": "Nhật Bản", "B": "Hàn Quốc", "C": "Thái Lan", "D": "Trung Quốc"}, "answer": "B"}, {"id": 61, "category": "Địa lý Thế giới", "question": "Tháp Eiffel là biểu tượng nổi tiếng của thành phố nào?", "options": {"A": "London", "B": "Rome", "C": "Paris", "D": "Berlin"}, "answer": "C"}, {"id": 62, "category": "Địa lý Thế giới", "question": "Châu lục nào không có quốc gia nào sinh sống thường xuyên?", "options": {"A": "Châu Đại Dương", "B": "Châu Nam Cực", "C": "Châu Âu", "D": "Châu Phi"}, "answer": "B"}, {"id": 63, "category": "Khoa học Tự nhiên", "question": "Hành tinh nào lớn nhất trong Hệ Mặt Trời?", "options": {"A": "Sao Thổ", "B": "Sao Mộc", "C": "Sao Thiên Vương", "D": "Sao Hải Vương"}, "answer": "B"}, {"id": 64, "category": "Khoa học Tự nhiên", "question": "Ánh sáng Mặt Trời mất khoảng bao nhiêu phút để truyền tới Trái Đất?", "options": {"A": "Khoảng 1 phút", "B": "Khoảng 8 phút", "C": "Khoảng 30 phút", "D": "Khoảng 1 giờ"}, "answer": "B"}, {"id": 65, "category": "Khoa học Tự nhiên", "question": "Hiện tượng Nhật thực xảy ra khi nào?", "options": {"A": "Trái Đất nằm giữa Mặt Trời và Mặt Trăng", "B": "Mặt Trăng nằm giữa Mặt Trời và Trái Đất", "C": "Mặt Trời nằm giữa Trái Đất và Mặt Trăng", "D": "Sao Hỏa che khuất Mặt Trời"}, "answer": "B"}, {"id": 66, "category": "Khoa học Tự nhiên", "question": "Vệ tinh tự nhiên duy nhất của Trái Đất là gì?", "options": {"A": "Sao Hôm", "B": "Mặt Trăng", "C": "Sao Chổi", "D": "Trạm ISS"}, "answer": "B"}, {"id": 67, "category": "Khoa học Tự nhiên", "question": "Âm thanh không thể truyền được trong môi trường nào?", "options": {"A": "Chất rắn", "B": "Chất lỏng", "C": "Chất khí", "D": "Chân không"}, "answer": "D"}, {"id": 68, "category": "Khoa học Tự nhiên", "question": "Cầu vồng thường xuất hiện sau cơn mưa có mấy màu cơ bản?", "options": {"A": "5 màu", "B": "6 màu", "C": "7 màu", "D": "8 màu"}, "answer": "C"}, {"id": 69, "category": "Khoa học Tự nhiên", "question": "Nước tinh khiết sôi ở nhiệt độ bao nhiêu độ C ở áp suất tiêu chuẩn?", "options": {"A": "80°C", "B": "90°C", "C": "100°C", "D": "120°C"}, "answer": "C"}, {"id": 70, "category": "Khoa học Tự nhiên", "question": "Dụng cụ nào dùng để đo hướng gió hoặc xác định phương hướng nhờ từ trường Trái Đất?", "options": {"A": "Nhiệt kế", "B": "La bàn", "C": "Phong vũ biểu", "D": "Kính hiển vi"}, "answer": "B"}, {"id": 71, "category": "Vật lý - Hóa học", "question": "Công thức hóa học của nước là gì?", "options": {"A": "CO2", "B": "H2O", "C": "NaCl", "D": "O2"}, "answer": "B"}, {"id": 72, "category": "Vật lý - Hóa học", "question": "Kim loại nào ở trạng thái lỏng ở nhiệt độ phòng?", "options": {"A": "Sắt", "B": "Nhôm", "C": "Thủy ngân", "D": "Đồng"}, "answer": "C"}, {"id": 73, "category": "Vật lý - Hóa học", "question": "Ký hiệu hóa học của nguyên tố Sắt là gì?", "options": {"A": "Fe", "B": "Cu", "C": "Zn", "D": "Pb"}, "answer": "A"}, {"id": 74, "category": "Vật lý - Hóa học", "question": "Đơn vị đo lực trong hệ SI là gì?", "options": {"A": "Joule (J)", "B": "Newton (N)", "C": "Pascal (Pa)", "D": "Watt (W)"}, "answer": "B"}, {"id": 75, "category": "Vật lý - Hóa học", "question": "Chất nào cứng nhất trong tự nhiên?", "options": {"A": "Thạch anh", "B": "Kim cương", "C": "Titan", "D": "Vàng"}, "answer": "B"}, {"id": 76, "category": "Vật lý - Hóa học", "question": "Muối ăn hàng ngày có thành phần hóa học chính là gì?", "options": {"A": "Natri clorua (NaCl)", "B": "Canxi cacbonat (CaCO3)", "C": "Axit axetic", "D": "Natri hidroxit"}, "answer": "A"}, {"id": 77, "category": "Vật lý - Hóa học", "question": "Ai là nhà vật lý nổi tiếng với định luật vạn vật hấp dẫn?", "options": {"A": "Albert Einstein", "B": "Isaac Newton", "C": "Galileo Galilei", "D": "Nikola Tesla"}, "answer": "B"}, {"id": 78, "category": "Vật lý - Hóa học", "question": "Khí nào cần thiết cho sự cháy và sự hô hấp của con người?", "options": {"A": "Nitơ", "B": "Oxy", "C": "Cacbonic", "D": "Heli"}, "answer": "B"}, {"id": 79, "category": "Vật lý - Hóa học", "question": "Kim loại nào dẫn điện tốt nhất trong các kim loại sau?", "options": {"A": "Sắt", "B": "Nhôm", "C": "Bạc", "D": "Chì"}, "answer": "C"}, {"id": 80, "category": "Vật lý - Hóa học", "question": "Thang đo pH dùng để xác định tính chất nào của dung dịch?", "options": {"A": "Độ mặn", "B": "Tính axit hay bazơ", "C": "Khối lượng riêng", "D": "Độ dẫn nhiệt"}, "answer": "B"}, {"id": 81, "category": "Sinh học", "question": "Cơ quan nào trong cơ thể người thực hiện chức năng trao đổi khí (hô hấp)?", "options": {"A": "Tim", "B": "Phổi", "C": "Dạ dày", "D": "Gan"}, "answer": "B"}, {"id": 82, "category": "Sinh học", "question": "Nhóm máu nào được gọi là nhóm máu 'chuyên cho' (có thể truyền hồng cầu cho mọi nhóm máu khác)?", "options": {"A": "Nhóm A", "B": "Nhóm B", "C": "Nhóm AB", "D": "Nhóm O"}, "answer": "D"}, {"id": 83, "category": "Sinh học", "question": "Vitamin nào được cơ thể tổng hợp chủ yếu khi tiếp xúc với ánh nắng mặt trời buổi sáng?", "options": {"A": "Vitamin A", "B": "Vitamin C", "C": "Vitamin D", "D": "Vitamin K"}, "answer": "C"}, {"id": 84, "category": "Sinh học", "question": "Loài động vật nào có tốc độ chạy nhanh nhất trên cạn?", "options": {"A": "Sư tử", "B": "Báo săn (Cheetah)", "C": "Ngựa vằn", "D": "Linh dương"}, "answer": "B"}, {"id": 85, "category": "Sinh học", "question": "Bộ phận nào của thực vật hút nước và muối khoáng từ đất?", "options": {"A": "Lá", "B": "Thân", "C": "Rễ", "D": "Hoa"}, "answer": "C"}, {"id": 86, "category": "Sinh học", "question": "Động vật nào sau đây là loài lưỡng cư?", "options": {"A": "Ếch đồng", "B": "Thằn lằn", "C": "Cá chép", "D": "Rùa biển"}, "answer": "A"}, {"id": 87, "category": "Sinh học", "question": "Bộ xương người trưởng thành có khoảng bao nhiêu chiếc xương?", "options": {"A": "106", "B": "206", "C": "306", "D": "406"}, "answer": "B"}, {"id": 88, "category": "Sinh học", "question": "Bệnh sốt xuất huyết lây truyền qua trung gian nào?", "options": {"A": "Ruồi nhà", "B": "Muỗi vằn", "C": "Chuột", "D": "Gián"}, "answer": "B"}, {"id": 89, "category": "Sinh học", "question": "Sắc tố nào tạo nên màu xanh lục cho lá cây?", "options": {"A": "Caroten", "B": "Diệp lục", "C": "Melanin", "D": "Hemoglobin"}, "answer": "B"}, {"id": 90, "category": "Sinh học", "question": "Loài chim nào lớn nhất thế giới hiện nay (không biết bay)?", "options": {"A": "Chim cánh cụt", "B": "Đà điểu châu Phi", "C": "Đại bàng", "D": "Thiên nga"}, "answer": "B"}, {"id": 91, "category": "Văn học", "question": "Tác phẩm 'Tắt đèn' với nhân vật chị Dậu là của nhà văn nào?", "options": {"A": "Ngô Tất Tố", "B": "Vũ Trọng Phụng", "C": "Nam Cao", "D": "Nguyễn Công Hoan"}, "answer": "A"}, {"id": 92, "category": "Văn học", "question": "Ai là tác giả của truyện ngắn 'Lão Hạc' và 'Chí Phèo'?", "options": {"A": "Thạch Lam", "B": "Nam Cao", "C": "Kim Lân", "D": "Tô Hoài"}, "answer": "B"}, {"id": 93, "category": "Văn học", "question": "Bài thơ 'Lượm' viết về chú bé liên lạc dũng cảm là của nhà thơ nào?", "options": {"A": "Tố Hữu", "B": "Xuân Diệu", "C": "Huy Cận", "D": "Chế Lan Viên"}, "answer": "A"}, {"id": 94, "category": "Văn học", "question": "Thể thơ lục bát gồm các câu thơ có số tiếng xen kẽ nhau như thế nào?", "options": {"A": "5 tiếng và 7 tiếng", "B": "6 tiếng và 8 tiếng", "C": "7 tiếng và 7 tiếng", "D": "4 tiếng và 6 tiếng"}, "answer": "B"}, {"id": 95, "category": "Văn học", "question": "Tác phẩm 'Số đỏ' với nhân vật Xuân Tóc Đỏ là của nhà văn nào?", "options": {"A": "Vũ Trọng Phụng", "B": "Nguyễn Tuân", "C": "Ngô Tất Tố", "D": "Xuân Diệu"}, "answer": "A"}, {"id": 96, "category": "Văn học", "question": "Ai là tác giả của tiểu thuyết 'Tôi thấy hoa vàng trên cỏ xanh'?", "options": {"A": "Nguyễn Nhật Ánh", "B": "Nguyễn Ngọc Tư", "C": "Bảo Ninh", "D": "Dương Thụy"}, "answer": "A"}, {"id": 97, "category": "Văn học", "question": "Truyện cổ tích 'Tấm Cám' thuộc thể loại văn học nào?", "options": {"A": "Văn học hiện đại", "B": "Văn học dân gian", "C": "Văn học trung đại", "D": "Kịch nói"}, "answer": "B"}, {"id": 98, "category": "Văn học", "question": "Tác giả của tập thơ 'Nhật ký trong tù' là ai?", "options": {"A": "Phan Bội Châu", "B": "Hồ Chí Minh", "C": "Tố Hữu", "D": "Sóng Hồng"}, "answer": "B"}, {"id": 99, "category": "Văn học", "question": "Câu thơ 'Công cha như núi Thái Sơn / Nghĩa mẹ như nước trong nguồn chảy ra' thuộc thể loại nào?", "options": {"A": "Tục ngữ", "B": "Ca dao", "C": "Thơ Đường luật", "D": "Truyện thơ"}, "answer": "B"}, {"id": 100, "category": "Văn học", "question": "Nhân vật Thánh Gióng trong truyền thuyết Việt Nam cưỡi con vật gì bay về trời?", "options": {"A": "Rồng vàng", "B": "Ngựa sắt", "C": "Voi chín ngà", "D": "Chim lạc"}, "answer": "B"}, {"id": 101, "category": "Toán học", "question": "Một hình vuông có cạnh bằng 5 cm thì diện tích bằng bao nhiêu?", "options": {"A": "20 cm²", "B": "25 cm²", "C": "10 cm²", "D": "15 cm²"}, "answer": "B"}, {"id": 102, "category": "Toán học", "question": "Số La Mã 'XIV' tương ứng với số tự nhiên nào?", "options": {"A": "14", "B": "16", "C": "19", "D": "24"}, "answer": "A"}, {"id": 103, "category": "Toán học", "question": "Kết quả của phép tính 2³ + 3² là bao nhiêu?", "options": {"A": "12", "B": "15", "C": "17", "D": "19"}, "answer": "C"}, {"id": 104, "category": "Toán học", "question": "Trong một đường tròn, đoạn thẳng đi qua tâm và nối hai điểm trên đường tròn gọi là gì?", "options": {"A": "Bán kính", "B": "Đường kính", "C": "Tiếp tuyến", "D": "Dây cung"}, "answer": "B"}, {"id": 105, "category": "Toán học", "question": "Số tự nhiên nhỏ nhất có 3 chữ số khác nhau là số nào?", "options": {"A": "100", "B": "102", "C": "123", "D": "101"}, "answer": "B"}, {"id": 106, "category": "Toán học", "question": "Tổng các góc trong một tứ giác lồi bằng bao nhiêu độ?", "options": {"A": "180°", "B": "270°", "C": "360°", "D": "540°"}, "answer": "C"}, {"id": 107, "category": "Toán học", "question": "Nếu một tam giác có ba cạnh bằng nhau thì mỗi góc của tam giác đó bằng bao nhiêu độ?", "options": {"A": "45°", "B": "60°", "C": "90°", "D": "120°"}, "answer": "B"}, {"id": 108, "category": "Toán học", "question": "1 giờ 30 phút bằng bao nhiêu giây?", "options": {"A": "3600 giây", "B": "4800 giây", "C": "5400 giây", "D": "6000 giây"}, "answer": "C"}, {"id": 109, "category": "Toán học", "question": "Phân số 3/4 viết dưới dạng số thập phân là bao nhiêu?", "options": {"A": "0,25", "B": "0,5", "C": "0,75", "D": "1,25"}, "answer": "C"}, {"id": 110, "category": "Toán học", "question": "Số nào vừa là bội của 3, vừa là bội của 5 trong các số sau?", "options": {"A": "20", "B": "25", "C": "30", "D": "35"}, "answer": "C"}, {"id": 111, "category": "Văn hóa - Xã hội", "question": "Loại hình nghệ thuật nào của Việt Nam sử dụng các con rối biểu diễn trên mặt nước?", "options": {"A": "Chèo", "B": "Tuồng", "C": "Múa rối nước", "D": "Cải lương"}, "answer": "C"}, {"id": 112, "category": "Văn hóa - Xã hội", "question": "Tết Đoan Ngọ (Tết diệt sâu bọ) diễn ra vào ngày nào theo âm lịch?", "options": {"A": "Mùng 5 tháng 5", "B": "Mùng 10 tháng 3", "C": "15 tháng 8", "D": "23 tháng Chạp"}, "answer": "A"}, {"id": 113, "category": "Văn hóa - Xã hội", "question": "Trang phục truyền thống nổi tiếng của phụ nữ Việt Nam là gì?", "options": {"A": "Áo dài", "B": "Kimono", "C": "Hanbok", "D": "Sari"}, "answer": "A"}, {"id": 114, "category": "Văn hóa - Xã hội", "question": "Di sản 'Không gian văn hóa Cồng chiêng Tây Nguyên' được UNESCO công nhận vào năm nào?", "options": {"A": "2003", "B": "2005", "C": "2009", "D": "2012"}, "answer": "B"}, {"id": 115, "category": "Văn hóa - Xã hội", "question": "Bánh chưng truyền thống ngày Tết ở miền Bắc thường có hình gì?", "options": {"A": "Hình tròn", "B": "Hình vuông", "C": "Hình tam giác", "D": "Hình trụ dài"}, "answer": "B"}, {"id": 116, "category": "Văn hóa - Xã hội", "question": "Ngày Nhà giáo Việt Nam được tổ chức vào ngày nào hằng năm?", "options": {"A": "20/10", "B": "20/11", "C": "8/3", "D": "1/6"}, "answer": "B"}, {"id": 117, "category": "Văn hóa - Xã hội", "question": "Chùa Một Cột (Diên Hựu tự) nằm ở thành phố nào?", "options": {"A": "Huế", "B": "Hà Nội", "C": "Bắc Ninh", "D": "Nam Định"}, "answer": "B"}, {"id": 118, "category": "Văn hóa - Xã hội", "question": "Món phở nổi tiếng của Việt Nam có nguồn gốc chủ yếu từ vùng nào?", "options": {"A": "Miền Bắc", "B": "Miền Trung", "C": "Tây Nguyên", "D": "Miền Tây Nam Bộ"}, "answer": "A"}, {"id": 119, "category": "Tin học & Công nghệ", "question": "Trong máy tính, 1 Byte bằng bao nhiêu Bit?", "options": {"A": "4 bit", "B": "8 bit", "C": "16 bit", "D": "32 bit"}, "answer": "B"}, {"id": 120, "category": "Tin học & Công nghệ", "question": "Phím tắt nào thường dùng để sao chép (Copy) trên Windows?", "options": {"A": "Ctrl + X", "B": "Ctrl + C", "C": "Ctrl + V", "D": "Ctrl + Z"}, "answer": "B"}, {"id": 121, "category": "Tin học & Công nghệ", "question": "CPU trong máy tính là viết tắt của cụm từ nào?", "options": {"A": "Central Processing Unit", "B": "Computer Personal Unit", "C": "Central Power Unit", "D": "Core Program Unit"}, "answer": "A"}, {"id": 122, "category": "Tin học & Công nghệ", "question": "Đuôi tệp tin '.pdf' thường dùng cho loại tài liệu nào?", "options": {"A": "Âm thanh", "B": "Video", "C": "Văn bản định dạng cố định", "D": "Tệp nén"}, "answer": "C"}, {"id": 123, "category": "Tin học & Công nghệ", "question": "Mạng toàn cầu kết nối hàng tỷ thiết bị hiện nay được gọi là gì?", "options": {"A": "Intranet", "B": "Internet", "C": "Bluetooth", "D": "LAN"}, "answer": "B"}, {"id": 124, "category": "Tin học & Công nghệ", "question": "Trong bảng tính Excel, hàm nào dùng để tính tổng các giá trị?", "options": {"A": "AVERAGE", "B": "COUNT", "C": "SUM", "D": "MAX"}, "answer": "C"}, {"id": 125, "category": "Tin học & Công nghệ", "question": "Ngôn ngữ đánh dấu chuẩn dùng để tạo cấu trúc trang web là gì?", "options": {"A": "HTML", "B": "SQL", "C": "Python", "D": "C++"}, "answer": "A"}, {"id": 126, "category": "Tin học & Công nghệ", "question": "RAM là loại bộ nhớ gì trong máy tính?", "options": {"A": "Bộ nhớ ngoài lưu trữ lâu dài", "B": "Bộ nhớ truy cập ngẫu nhiên (tạm thời)", "C": "Card đồ họa", "D": "Ổ đĩa quang"}, "answer": "B"}, {"id": 127, "category": "Thể thao", "question": "Một trận đấu bóng đá chính thức (không tính hiệp phụ) kéo dài bao nhiêu phút?", "options": {"A": "60 phút", "B": "80 phút", "C": "90 phút", "D": "120 phút"}, "answer": "C"}, {"id": 128, "category": "Thể thao", "question": "Mỗi đội bóng đá thi đấu chính thức trên sân có tối đa bao nhiêu cầu thủ (tính cả thủ môn)?", "options": {"A": "9", "B": "10", "C": "11", "D": "12"}, "answer": "C"}, {"id": 129, "category": "Thể thao", "question": "Giải vô địch bóng đá thế giới (World Cup) được tổ chức mấy năm một lần?", "options": {"A": "2 năm", "B": "3 năm", "C": "4 năm", "D": "5 năm"}, "answer": "C"}, {"id": 130, "category": "Thể thao", "question": "Trong môn cầu lông, người ta đánh vào vật gì?", "options": {"A": "Quả bóng bàn", "B": "Quả cầu lông", "C": "Quả bóng tennis", "D": "Đĩa bay"}, "answer": "B"}, {"id": 131, "category": "Thể thao", "question": "Kỳ Thế vận hội Mùa hè (Olympic) năm 2024 được tổ chức tại thành phố nào?", "options": {"A": "Tokyo", "B": "London", "C": "Paris", "D": "Los Angeles"}, "answer": "C"}, {"id": 132, "category": "Thể thao", "question": "Trong bóng rổ, một cú ném phạt thành công được tính mấy điểm?", "options": {"A": "1 điểm", "B": "2 điểm", "C": "3 điểm", "D": "4 điểm"}, "answer": "A"}, {"id": 133, "category": "Kiến thức chung", "question": "Quốc kỳ Việt Nam có nền màu đỏ và ngôi sao mấy cánh màu vàng ở giữa?", "options": {"A": "4 cánh", "B": "5 cánh", "C": "6 cánh", "D": "8 cánh"}, "answer": "B"}, {"id": 134, "category": "Kiến thức chung", "question": "Quốc ca của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam là bài hát nào?", "options": {"A": "Tiến quân ca", "B": "Như có Bác trong ngày đại thắng", "C": "Đất nước trọn niềm vui", "D": "Lên đàng"}, "answer": "A"}, {"id": 135, "category": "Kiến thức chung", "question": "Một năm nhuận dương lịch có bao nhiêu ngày?", "options": {"A": "364 ngày", "B": "365 ngày", "C": "366 ngày", "D": "367 ngày"}, "answer": "C"}, {"id": 136, "category": "Kiến thức chung", "question": "Tổ chức Y tế Thế giới viết tắt là gì?", "options": {"A": "UNESCO", "B": "UNICEF", "C": "WHO", "D": "WTO"}, "answer": "C"}, {"id": 137, "category": "Kiến thức chung", "question": "Đèn tín hiệu giao thông màu nào báo hiệu các phương tiện phải dừng lại?", "options": {"A": "Màu xanh", "B": "Màu vàng", "C": "Màu đỏ", "D": "Màu trắng"}, "answer": "C"}, {"id": 138, "category": "Kiến thức chung", "question": "Ngày Trái Đất (Earth Day) được tổ chức vào ngày nào hằng năm?", "options": {"A": "22/4", "B": "5/6", "C": "1/5", "D": "22/3"}, "answer": "A"}, {"id": 139, "category": "Kiến thức chung", "question": "Đơn vị tiền tệ chính thức của Việt Nam là gì?", "options": {"A": "Đô la", "B": "Đồng (VND)", "C": "Yên", "D": "Bạt"}, "answer": "B"}, {"id": 140, "category": "Kiến thức chung", "question": "Số điện thoại khẩn cấp gọi lực lượng Cảnh sát 113 ở Việt Nam là số nào?", "options": {"A": "113", "B": "114", "C": "115", "D": "111"}, "answer": "A"}, {"id": 141, "category": "Kiến thức chung", "question": "Số điện thoại khẩn cấp gọi Cứu hỏa (Phòng cháy chữa cháy) ở Việt Nam là số nào?", "options": {"A": "113", "B": "114", "C": "115", "D": "112"}, "answer": "B"}, {"id": 142, "category": "Kiến thức chung", "question": "Số điện thoại khẩn cấp gọi Cấp cứu y tế ở Việt Nam là số nào?", "options": {"A": "113", "B": "114", "C": "115", "D": "116"}, "answer": "C"}, {"id": 143, "category": "Kiến thức chung", "question": "Hiệp hội các quốc gia Đông Nam Á viết tắt là gì?", "options": {"A": "APEC", "B": "ASEAN", "C": "EU", "D": "NATO"}, "answer": "B"}, {"id": 144, "category": "Kiến thức chung", "question": "Trong âm nhạc, khuông nhạc tiêu chuẩn có mấy dòng kẻ ngang?", "options": {"A": "4 dòng", "B": "5 dòng", "C": "6 dòng", "D": "7 dòng"}, "answer": "B"}, {"id": 145, "category": "Kiến thức chung", "question": "Đàn bầu (độc huyền cầm) là nhạc cụ truyền thống có mấy dây?", "options": {"A": "1 dây", "B": "2 dây", "C": "4 dây", "D": "16 dây"}, "answer": "A"}, {"id": 146, "category": "Kiến thức chung", "question": "Loài hoa nào được xem là biểu tượng quen thuộc gắn với làng Sen quê Bác?", "options": {"A": "Hoa hồng", "B": "Hoa sen", "C": "Hoa mai", "D": "Hoa đào"}, "answer": "B"}, {"id": 147, "category": "Kiến thức chung", "question": "Tháng Hai trong năm không nhuận có bao nhiêu ngày?", "options": {"A": "28 ngày", "B": "29 ngày", "C": "30 ngày", "D": "31 ngày"}, "answer": "A"}, {"id": 148, "category": "Kiến thức chung", "question": "Cầu Thủ Thiêm, cầu Sài Gòn bắc qua con sông nào?", "options": {"A": "Sông Hồng", "B": "Sông Hương", "C": "Sông Sài Gòn", "D": "Sông Tiền"}, "answer": "C"}, {"id": 149, "category": "Kiến thức chung", "question": "Người đầu tiên đặt chân lên Mặt Trăng vào năm 1969 là ai?", "options": {"A": "Yuri Gagarin", "B": "Neil Armstrong", "C": "Buzz Aldrin", "D": "Phạm Tuân"}, "answer": "B"}, {"id": 150, "category": "Kiến thức chung", "question": "Phi hành gia đầu tiên của Việt Nam bay vào vũ trụ là ai?", "options": {"A": "Phạm Tuân", "B": "Nguyễn Văn Cốc", "C": "Lê Trọng Tấn", "D": "Trần Đại Nghĩa"}, "answer": "A"}];
+
+    // State
+    const GOOD_EMOJIS = ["😎", "🔥", "💅", "🚀", "👑", "🤯", "🫡", "🐐", "🧠", "⚡", "🥳", "💯"];
+    const BAD_EMOJIS = ["💀", "🤡", "😭", "🫠", "🗿", "💔", "😵‍💫", "🥀", "🤦", "📉", "🪦", "🐸"];
+    let allQuestions = [];
+    let deck = [];
+    let mainDeckCount = 0;
+    let wrongQuestions = [];
+    let inRedemption = false;
+    let index = 0;
+    let score = 0;
+    let streak = 0;
+    let displayedScore = 0;
+    let scoreAnimFrame = null;
+    let answered = false;
+    let used5050 = false;
+    let timerSeconds = 20;
+    let timerRemaining = 20;
+    let timerInterval = null;
+    let autoNextTimer = null;
+    let audioCtx = null;
+
+    // Elements
+    const bgEmojis = document.getElementById("bgEmojis");
+    const toolTrigger = document.getElementById("toolTrigger");
+    const toolMenu = document.getElementById("toolMenu");
+    const categorySelect = document.getElementById("categorySelect");
+    const timerSelect = document.getElementById("timerSelect");
+    const soundToggle = document.getElementById("soundToggle");
+    const autoNextToggle = document.getElementById("autoNextToggle");
+    const redemptionToggle = document.getElementById("redemptionToggle");
+    const btn5050 = document.getElementById("btn5050");
+    const btnReveal = document.getElementById("btnReveal");
+    const btnShuffle = document.getElementById("btnShuffle");
+    const bellIcon = document.getElementById("bellIcon");
+    const streakPill = document.getElementById("streakPill");
+    const progressPill = document.getElementById("progressPill");
+    const scorePill = document.getElementById("scorePill");
+    const timerTrack = document.getElementById("timerTrack");
+    const timerFill = document.getElementById("timerFill");
+    const cardContainer = document.getElementById("cardContainer");
+    const confettiCanvas = document.getElementById("confetti");
+    const ctx = confettiCanvas.getContext("2d");
+
+    // Sound synthesizer (offline Web Audio)
+    function playTone(type) {
+      if (!soundToggle.checked) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === "correct") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            gain.gain.setValueAtTime(0.14, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.32);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now + i * 0.065);
+            osc.stop(now + i * 0.065 + 0.34);
+          });
+        } else if (type === "wrong") {
+          [233.08, 220, 207.65, 174.61].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + i * 0.13);
+            gain.gain.setValueAtTime(0.09, now + i * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + (i === 3 ? 0.42 : 0.16));
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now + i * 0.13);
+            osc.stop(now + i * 0.13 + 0.44);
+          });
+        } else if (type === "redemption") {
+          [392, 523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.07, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.27);
+          });
+        } else if (type === "tick") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (_) {}
+    }
+
+    // Confetti burst
+    let particles = [];
+    let confettiAnim = null;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 55, emojiPool = GOOD_EMOJIS) {
+      const colors = ["#fde047", "#f59e0b", "#22c55e", "#38bdf8", "#f472b6"];
+      for (let i = 0; i < count; i++) {
+        const isEmoji = Math.random() < 0.38;
+        particles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 240,
+          y: window.innerHeight * 0.42,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 4,
+          size: isEmoji ? Math.random() * 12 + 20 : Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          emoji: isEmoji ? emojiPool[Math.floor(Math.random() * emojiPool.length)] : null,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      if (!confettiAnim) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.34;
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.emoji) {
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.emoji, 0, 0);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
+        ctx.restore();
+      }
+      if (particles.length > 0) {
+        confettiAnim = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnim = null;
+      }
+    }
+
+    function ringBell() {
+      bellIcon.classList.remove("ringing");
+      void bellIcon.offsetWidth;
+      bellIcon.classList.add("ringing");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function populateCategories() {
+      const cats = ["Tất cả", ...new Set(allQuestions.map((q) => q.category))];
+      categorySelect.innerHTML = cats
+        .map((c) => `<option value="${c}">${c}</option>`)
+        .join("");
+    }
+
+    function startQuiz() {
+      clearTimers();
+      const selectedCat = categorySelect.value || "Tất cả";
+      const pool = selectedCat === "Tất cả"
+        ? allQuestions
+        : allQuestions.filter((q) => q.category === selectedCat);
+      deck = shuffleArray(pool);
+      mainDeckCount = deck.length;
+      wrongQuestions = [];
+      inRedemption = false;
+      index = 0;
+      score = 0;
+      streak = 0;
+      displayedScore = 0;
+      renderQuestion();
+    }
+
+    function clearTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
+
+    function startTimer() {
+      clearTimers();
+      timerSeconds = Number(timerSelect.value);
+      if (timerSeconds <= 0) {
+        timerTrack.classList.add("hidden");
+        const tt = document.getElementById("timerText");
+        if (tt) tt.textContent = "";
+        return;
+      }
+
+      timerTrack.classList.remove("hidden");
+      timerRemaining = timerSeconds;
+      updateTimerUI();
+
+      const startTime = performance.now();
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        const left = Math.max(0, timerSeconds - elapsed);
+        const prevSec = Math.ceil(timerRemaining);
+        timerRemaining = left;
+        const curSec = Math.ceil(left);
+
+        if (curSec !== prevSec && curSec <= 5 && curSec > 0) {
+          playTone("tick");
+        }
+
+        updateTimerUI();
+
+        if (left <= 0) {
+          clearTimers();
+        }
+      }, 50);
+    }
+
+    function updateTimerUI() {
+      const ratio = timerSeconds > 0 ? timerRemaining / timerSeconds : 0;
+      timerFill.style.transform = `scaleX(${ratio})`;
+      const isDanger = timerRemaining <= 5;
+      timerFill.classList.toggle("danger", isDanger);
+
+      const tt = document.getElementById("timerText");
+      if (tt) {
+        tt.textContent = `${Math.ceil(timerRemaining)}s`;
+        tt.classList.toggle("danger", isDanger);
+      }
+    }
+
+    function animateScoreTo(target) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const startVal = displayedScore;
+      const diff = target - startVal;
+      if (diff === 0) {
+        scorePill.textContent = `${target} điểm`;
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 520;
+      scorePill.classList.add("bump");
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        displayedScore = Math.round(startVal + diff * eased);
+        scorePill.textContent = `${displayedScore} điểm`;
+        if (t < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          displayedScore = target;
+          scorePill.textContent = `${target} điểm`;
+          setTimeout(() => scorePill.classList.remove("bump"), 160);
+        }
+      }
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    function spawnReactionBurst(isCorrect, points, anchorEl) {
+      const rect = anchorEl
+        ? anchorEl.getBoundingClientRect()
+        : { left: window.innerWidth / 2, top: window.innerHeight * 0.45, width: 0, height: 0 };
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const pool = isCorrect ? GOOD_EMOJIS : BAD_EMOJIS;
+      const emoji = pool[Math.floor(Math.random() * pool.length)];
+
+      const burst = document.createElement("div");
+      burst.className = "score-burst";
+      burst.style.left = `${cx}px`;
+      burst.style.top = `${cy}px`;
+
+      if (isCorrect) {
+        burst.innerHTML = `
+          <div class="score-burst-ring"></div>
+          <div class="score-burst-ring second"></div>
+          <div class="score-burst-emoji">${emoji}</div>
+          <div class="score-burst-text">+${points}</div>
+        `;
+      } else {
+        burst.innerHTML = `
+          <div class="score-burst-emoji">${emoji}</div>
+          <div class="oof-burst-text">${emoji}</div>
+        `;
+      }
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1100);
+    }
+
+    function triggerBodyAnim(cls) {
+      document.body.classList.remove("screen-hype", "screen-oof");
+      void document.body.offsetWidth;
+      document.body.classList.add(cls);
+      setTimeout(() => document.body.classList.remove(cls), 480);
+    }
+
+    function updateHUD() {
+      const total = deck.length;
+      const current = Math.min(index + 1, total);
+      progressPill.textContent = inRedemption ? `🔥 ${current} / ${total}` : `${current} / ${total}`;
+      if (streak >= 2) {
+        streakPill.style.display = "flex";
+        streakPill.textContent = `🔥 x${streak}`;
+      } else {
+        streakPill.style.display = "none";
+      }
+      animateScoreTo(score);
+    }
+
+    function renderRedemptionIntro() {
+      clearTimers();
+      timerTrack.classList.add("hidden");
+      btn5050.disabled = true;
+      btnReveal.disabled = true;
+      playTone("redemption");
+      launchConfetti(45, ["🔥", "⚡", "👑", "💀"]);
+
+      cardContainer.innerHTML = `
+        <div class="card redemption-intro">
+          <div style="font-size: 56px; line-height: 1;">🔥⚡🤡</div>
+          <div class="redemption-title">REDEMPTION!</div>
+          <div class="result-sub">Cơ hội hồi sinh ${wrongQuestions.length} câu đã sai</div>
+          <button class="next-btn visible" id="startRedemptionBtn">Chiến luôn!</button>
+        </div>
+      `;
+
+      document.getElementById("startRedemptionBtn").addEventListener("click", () => {
+        inRedemption = true;
+        deck = shuffleArray(wrongQuestions);
+        wrongQuestions = [];
+        index = 0;
+        renderQuestion();
+      });
+    }
+
+    function renderQuestion() {
+      clearTimers();
+      if (index >= deck.length) {
+        if (!inRedemption && redemptionToggle.checked && wrongQuestions.length > 0) {
+          renderRedemptionIntro();
+          return;
+        }
+        renderResult();
+        return;
+      }
+
+      answered = false;
+      used5050 = false;
+      btn5050.disabled = false;
+      btnReveal.disabled = false;
+      updateHUD();
+
+      const q = deck[index];
+      const optionEntries = Object.entries(q.options);
+
+      cardContainer.innerHTML = `
+        <div class="card ${inRedemption ? "redemption-card" : ""}" id="questionCard">
+          <div class="card-top">
+            <span class="category ${inRedemption ? "redemption-badge" : ""}">${inRedemption ? "🔥 HỒI SINH • " : ""}${q.category}</span>
+            <span class="timer-text" id="timerText"></span>
+          </div>
+          <div class="question-text">${q.question}</div>
+          <div class="options" id="optionsGrid">
+            ${optionEntries.map(([key, val]) => `
+              <button class="option" data-key="${key}">
+                <span class="opt-key">${key}</span>
+                <span>${val}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="card-footer">
+            <button class="next-btn" id="nextBtn">
+              ${index + 1 < deck.length ? "Câu tiếp theo" : "Tiếp tục"}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".option").forEach((btn) => {
+        btn.addEventListener("click", () => selectOption(btn.dataset.key));
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+      startTimer();
+    }
+
+    function selectOption(chosenKey) {
+      if (answered) return;
+      answered = true;
+      clearTimers();
+      btn5050.disabled = true;
+      btnReveal.disabled = true;
+
+      const q = deck[index];
+      const isCorrect = chosenKey === q.answer;
+      const clickedBtn = document.querySelector(`.option[data-key="${chosenKey}"]`);
+
+      document.querySelectorAll(".option").forEach((btn) => {
+        btn.disabled = true;
+        const k = btn.dataset.key;
+        if (k === q.answer) btn.classList.add("correct");
+        else if (k === chosenKey) btn.classList.add("wrong");
+      });
+
+      if (isCorrect) {
+        streak += 1;
+        const base = inRedemption ? 400 : 600;
+        const earned = timerSeconds > 0
+          ? Math.round(base * Math.max(0, timerRemaining) / timerSeconds)
+          : base;
+        score += earned;
+        updateHUD();
+        ringBell();
+        playTone("correct");
+        triggerBodyAnim("screen-hype");
+        spawnReactionBurst(true, earned, clickedBtn);
+        launchConfetti(65, GOOD_EMOJIS);
+      } else {
+        streak = 0;
+        if (!inRedemption) wrongQuestions.push(q);
+        updateHUD();
+        playTone("wrong");
+        triggerBodyAnim("screen-oof");
+        spawnReactionBurst(false, 0, clickedBtn);
+        launchConfetti(28, BAD_EMOJIS);
+        const card = document.getElementById("questionCard");
+        card.classList.add("shake");
+      }
+
+      document.getElementById("nextBtn").classList.add("visible");
+
+      if (autoNextToggle.checked) {
+        autoNextTimer = setTimeout(goNext, 1600);
+      }
+    }
+
+    function goNext() {
+      clearTimers();
+      index += 1;
+      renderQuestion();
+    }
+
+    function renderResult() {
+      clearTimers();
+      timerTrack.classList.add("hidden");
+      btn5050.disabled = true;
+      btnReveal.disabled = true;
+      progressPill.textContent = `${deck.length} / ${deck.length}`;
+      ringBell();
+      launchConfetti(90);
+
+      cardContainer.innerHTML = `
+        <div class="card result-card">
+          <svg class="result-bell" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6C29.8 6 28 7.8 28 10V12.5C19.5 14.3 14 21.8 14 31V42L9 48V51H55V48L50 42V31C50 21.8 44.5 14.3 36 12.5V10C36 7.8 34.2 6 32 6Z" fill="url(#resBellGrad)" stroke="#fde047" stroke-width="2"/>
+            <path d="M25 51C25 54.9 28.1 58 32 58C35.9 58 39 54.9 39 51H25Z" fill="#d97706"/>
+            <defs>
+              <linearGradient id="resBellGrad" x1="16" y1="8" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fde047"/>
+                <stop offset="1" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="result-score">${score.toLocaleString("vi-VN")} điểm</div>
+          <div class="result-sub">Tối đa ${(mainDeckCount * 600).toLocaleString("vi-VN")} điểm</div>
+          <button class="next-btn visible" id="replayBtn">Chơi lại</button>
+        </div>
+      `;
+
+      document.getElementById("replayBtn").addEventListener("click", startQuiz);
+    }
+
+    // Tool menu interactions
+    toolTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = toolMenu.classList.toggle("open");
+      toolTrigger.classList.toggle("active", open);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!toolMenu.contains(e.target) && !toolTrigger.contains(e.target)) {
+        toolMenu.classList.remove("open");
+        toolTrigger.classList.remove("active");
+      }
+    });
+
+    categorySelect.addEventListener("change", startQuiz);
+
+    timerSelect.addEventListener("change", () => {
+      if (!answered && index < deck.length) startTimer();
+    });
+
+    btn5050.addEventListener("click", () => {
+      if (answered || used5050 || index >= deck.length) return;
+      used5050 = true;
+      btn5050.disabled = true;
+      const q = deck[index];
+      const wrongKeys = shuffleArray(Object.keys(q.options).filter((k) => k !== q.answer)).slice(0, 2);
+      document.querySelectorAll(".option").forEach((btn) => {
+        if (wrongKeys.includes(btn.dataset.key)) {
+          btn.classList.add("eliminated");
+          btn.disabled = true;
+        }
+      });
+    });
+
+    btnReveal.addEventListener("click", () => {
+      if (answered || index >= deck.length) return;
+      answered = true;
+      clearTimers();
+      btn5050.disabled = true;
+      btnReveal.disabled = true;
+      const q = deck[index];
+      document.querySelectorAll(".option").forEach((btn) => {
+        btn.disabled = true;
+        if (btn.dataset.key === q.answer) btn.classList.add("correct");
+      });
+      document.getElementById("nextBtn").classList.add("visible");
+    });
+
+    btnShuffle.addEventListener("click", () => {
+      toolMenu.classList.remove("open");
+      toolTrigger.classList.remove("active");
+      startQuiz();
+    });
+
+    // Keyboard shortcuts (A/B/C/D or 1/2/3/4, Enter/Space for next)
+    document.addEventListener("keydown", (e) => {
+      if (index >= deck.length) return;
+      const map = { a: "A", b: "B", c: "C", d: "D", "1": "A", "2": "B", "3": "C", "4": "D" };
+      const k = map[e.key.toLowerCase()];
+      if (k && !answered) {
+        const btn = document.querySelector(`.option[data-key="${k}"]`);
+        if (btn && !btn.disabled) selectOption(k);
+      } else if ((e.key === "Enter" || e.key === " ") && answered) {
+        e.preventDefault();
+        goNext();
+      }
+    });
+
+    function spawnBgEmojis() {
+      const pool = ["🔔", "🤡", "💀", "🔥", "😎", "🧠", "⚡", "🚀", "🫠", "👑"];
+      bgEmojis.innerHTML = Array.from({ length: 14 }, (_, i) => {
+        const emoji = pool[i % pool.length];
+        const left = (i * 7.3 + Math.random() * 5) % 96;
+        const dur = 12 + Math.random() * 14;
+        const delay = -Math.random() * 20;
+        return `<span class="bg-emoji" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s">${emoji}</span>`;
+      }).join("");
+    }
+
+    // Init: try fetching questions.json, fallback to embedded copy
+    async function init() {
+      spawnBgEmojis();
+      try {
+        const res = await fetch("./questions.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) allQuestions = data;
+        }
+      } catch (_) {}
+
+      if (allQuestions.length === 0) allQuestions = FALLBACK_QUESTIONS;
+      populateCategories();
+      startQuiz();
+    }
+
+    init();
+  </script>
+</body>
+</html>
