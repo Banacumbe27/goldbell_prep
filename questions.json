@@ -1,0 +1,1082 @@
+[
+  {
+    "id": 1,
+    "category": "Hóa học - Phản ứng hóa học",
+    "question": "Theo định luật bảo toàn khối lượng, trong một phản ứng hóa học, tổng khối lượng của các chất sản phẩm như thế nào so với tổng khối lượng của các chất tham gia phản ứng?",
+    "options": {
+      "A": "Lớn hơn",
+      "B": "Nhỏ hơn",
+      "C": "Bằng nhau",
+      "D": "Không xác định được"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 2,
+    "category": "Hóa học - Mol và tỉ khối chất khí",
+    "question": "Ở điều kiện chuẩn (25°C và 1 bar), 1 mol của bất kỳ chất khí nào đều chiếm thể tích bằng bao nhiêu?",
+    "options": {
+      "A": "22,4 lít",
+      "B": "24,79 lít",
+      "C": "24,0 lít",
+      "D": "25,0 lít"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 3,
+    "category": "Hóa học - Dung dịch và nồng độ",
+    "question": "Nồng độ phần trăm (C%) của dung dịch cho biết điều gì?",
+    "options": {
+      "A": "Số gam chất tan có trong 100 gam nước",
+      "B": "Số gam chất tan có trong 100 gam dung dịch",
+      "C": "Số mol chất tan có trong 1 lít dung dịch",
+      "D": "Số mol chất tan có trong 100 ml dung dịch"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 4,
+    "category": "Hóa học - Tốc độ phản ứng",
+    "question": "Chất nào làm tăng tốc độ phản ứng hóa học nhưng vẫn được giữ nguyên về chất lượng và khối lượng sau khi phản ứng kết thúc?",
+    "options": {
+      "A": "Chất tham gia",
+      "B": "Chất sản phẩm",
+      "C": "Chất xúc tác",
+      "D": "Chất ức chế"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 5,
+    "category": "Hóa học - Acid, Base, pH",
+    "question": "Dung dịch làm quỳ tím chuyển sang màu xanh có giá trị pH như thế nào?",
+    "options": {
+      "A": "pH < 7",
+      "B": "pH = 7",
+      "C": "pH > 7",
+      "D": "pH = 0"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 6,
+    "category": "Hóa học - Oxide",
+    "question": "Oxide nào sau đây thuộc loại oxide base?",
+    "options": {
+      "A": "CO2",
+      "B": "SO2",
+      "C": "CuO",
+      "D": "P2O5"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 7,
+    "category": "Hóa học - Muối",
+    "question": "Phản ứng hóa học xảy ra giữa acid và base tạo thành muối và nước được gọi là phản ứng gì?",
+    "options": {
+      "A": "Phản ứng phân hủy",
+      "B": "Phản ứng trung hòa",
+      "C": "Phản ứng oxi hóa - khử",
+      "D": "Phản ứng thế"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 8,
+    "category": "Hóa học - Phân bón hóa học",
+    "question": "Loại phân bón hóa học nào cung cấp nguyên tố dinh dưỡng Nitơ (N) giúp cây phát triển thân, lá mạnh?",
+    "options": {
+      "A": "Phân lân",
+      "B": "Phân kali",
+      "C": "Phân đạm",
+      "D": "Phân vi lượng"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 9,
+    "category": "Vật lý - Khối lượng riêng và Áp suất",
+    "question": "Đơn vị đo khối lượng riêng trong hệ đo lường hợp pháp của nước ta (hệ SI) là gì?",
+    "options": {
+      "A": "g/cm³",
+      "B": "kg/m³",
+      "C": "N/m³",
+      "D": "kg/lít"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 10,
+    "category": "Vật lý - Áp suất",
+    "question": "Công thức tính áp suất chất rắn tác dụng lên mặt bị ép là gì?",
+    "options": {
+      "A": "p = F . S",
+      "B": "p = F / S",
+      "C": "p = S / F",
+      "D": "p = d . h"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 11,
+    "category": "Vật lý - Áp suất chất lỏng",
+    "question": "Khi lặn xuống biển càng sâu, người thợ lặn cảm thấy tức ngực hơn là do nguyên nhân nào?",
+    "options": {
+      "A": "Nhiệt độ nước biển tăng lên",
+      "B": "Áp suất chất lỏng tăng theo độ sâu",
+      "C": "Khối lượng riêng của nước giảm đi",
+      "D": "Lực đẩy Archimedes giảm dần"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 12,
+    "category": "Vật lý - Lực đẩy Archimedes",
+    "question": "Một vật nhúng chìm hoàn toàn trong chất lỏng sẽ nổi lên mặt thoáng khi nào?",
+    "options": {
+      "A": "Trọng lượng riêng của vật lớn hơn trọng lượng riêng của chất lỏng",
+      "B": "Trọng lượng riêng của vật nhỏ hơn trọng lượng riêng của chất lỏng",
+      "C": "Trọng lượng riêng của vật bằng trọng lượng riêng của chất lỏng",
+      "D": "Lực đẩy Archimedes nhỏ hơn trọng lượng của vật"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 13,
+    "category": "Vật lý - Tác dụng làm quay của lực",
+    "question": "Đại lượng đặc trưng cho tác dụng làm quay của lực quanh một trục cố định được gọi là gì?",
+    "options": {
+      "A": "Áp lực",
+      "B": "Moment lực",
+      "C": "Trọng lực",
+      "D": "Lực ma sát"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 14,
+    "category": "Vật lý - Đòn bẩy",
+    "question": "Dụng cụ nào sau đây hoạt động dựa trên nguyên tắc đòn bẩy có điểm tựa nằm ở một đầu (giúp thay đổi hướng lực hoặc lợi về lực)?",
+    "options": {
+      "A": "Cái kéo cắt giấy",
+      "B": "Cái bập bênh",
+      "C": "Xe cút kít (xe rùa)",
+      "D": "Cân đòn"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 15,
+    "category": "Vật lý - Điện học",
+    "question": "Sau khi cọ xát thước nhựa vào mảnh vải khô, thước nhựa có khả năng hút các vụn giấy nhỏ vì sao?",
+    "options": {
+      "A": "Thước nhựa có từ tính như nam châm",
+      "B": "Thước nhựa bị nhiễm điện",
+      "C": "Thước nhựa nóng lên tạo ra lực hút",
+      "D": "Vụn giấy bị nhiễm từ"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 16,
+    "category": "Vật lý - Dòng điện",
+    "question": "Trong kim loại, dòng điện là dòng dịch chuyển có hướng của các hạt mang điện nào?",
+    "options": {
+      "A": "Các ion dương",
+      "B": "Các ion âm",
+      "C": "Các electron tự do",
+      "D": "Các hạt proton"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 17,
+    "category": "Vật lý - Tác dụng của dòng điện",
+    "question": "Hoạt động của chuông điện và cần cẩu điện dựa trên tác dụng nào của dòng điện?",
+    "options": {
+      "A": "Tác dụng nhiệt",
+      "B": "Tác dụng phát sáng",
+      "C": "Tác dụng từ",
+      "D": "Tác dụng hóa học"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 18,
+    "category": "Vật lý - Nhiệt học",
+    "question": "Hình thức truyền nhiệt chủ yếu xảy ra trong chất rắn là gì?",
+    "options": {
+      "A": "Dẫn nhiệt",
+      "B": "Đối lưu",
+      "C": "Bức xạ nhiệt",
+      "D": "Khuếch tán"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 19,
+    "category": "Vật lý - Nhiệt học",
+    "question": "Năng lượng nhiệt truyền từ Mặt Trời tới Trái Đất qua khoảng chân không bằng hình thức nào?",
+    "options": {
+      "A": "Dẫn nhiệt",
+      "B": "Đối lưu",
+      "C": "Bức xạ nhiệt",
+      "D": "Truyền sóng cơ"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 20,
+    "category": "Sinh học - Hệ vận động",
+    "question": "Thành phần hóa học nào giúp xương có tính đàn hồi và mềm dẻo?",
+    "options": {
+      "A": "Chất khoáng (chủ yếu là muối canxi)",
+      "B": "Chất hữu cơ (cốt giao)",
+      "C": "Nước và lipid",
+      "D": "Các nguyên tố vi lượng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 21,
+    "category": "Sinh học - Dinh dưỡng và Tiêu hóa",
+    "question": "Enzyme amylase có trong nước bọt giúp biến đổi một phần tinh bột chín trong thức ăn thành chất gì?",
+    "options": {
+      "A": "Amino acid",
+      "B": "Đường maltose",
+      "C": "Glycerol và acid béo",
+      "D": "Đường glucose"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 22,
+    "category": "Sinh học - Tuần hoàn máu",
+    "question": "Thành phần nào của máu có chức năng vận chuyển khí oxygen và khí carbon dioxide?",
+    "options": {
+      "A": "Hồng cầu",
+      "B": "Bạch cầu",
+      "C": "Tiểu cầu",
+      "D": "Huyết tương"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 23,
+    "category": "Sinh học - Miễn dịch",
+    "question": "Khi tiêm vaccine phòng bệnh cho người là đang tạo ra loại miễn dịch nào?",
+    "options": {
+      "A": "Miễn dịch bẩm sinh",
+      "B": "Miễn dịch nhân tạo",
+      "C": "Miễn dịch tự nhiên",
+      "D": "Miễn dịch không đặc hiệu"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 24,
+    "category": "Sinh học - Hệ hô hấp",
+    "question": "Quá trình trao đổi khí giữa cơ thể với môi trường ở phổi diễn ra trực tiếp tại bộ phận nào?",
+    "options": {
+      "A": "Khí quản",
+      "B": "Phế quản",
+      "C": "Phế nang",
+      "D": "Thanh quản"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 25,
+    "category": "Sinh học - Hệ bài tiết",
+    "question": "Đơn vị chức năng của thận (nephron) bao gồm cầu thận, nang cầu thận và bộ phận nào sau đây?",
+    "options": {
+      "A": "Ống dẫn nước tiểu",
+      "B": "Ống thận",
+      "C": "Bóng đái",
+      "D": "Ống đái"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 26,
+    "category": "Sinh học - Điều hòa thân nhiệt",
+    "question": "Khi trời nóng bức, cơ thể người có phản ứng sinh lý nào để tăng cường tỏa nhiệt ra môi trường?",
+    "options": {
+      "A": "Mạch máu dưới da co lại",
+      "B": "Cơ chân lông co làm nổi da gà",
+      "C": "Mạch máu dưới da dãn ra và tăng tiết mồ hôi",
+      "D": "Tăng cường run cơ để sinh nhiệt"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 27,
+    "category": "Sinh học - Hệ thần kinh và Giác quan",
+    "question": "Tật khúc xạ mà người bệnh chỉ nhìn rõ các vật ở gần nhưng không nhìn rõ các vật ở xa gọi là gì?",
+    "options": {
+      "A": "Viễn thị",
+      "B": "Cận thị",
+      "C": "Loạn thị",
+      "D": "Lão thị"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 28,
+    "category": "Sinh học - Hệ nội tiết",
+    "question": "Tuyến nội tiết nào tiết ra hormone insulin giúp làm giảm đường huyết khi đường huyết tăng cao?",
+    "options": {
+      "A": "Tuyến yên",
+      "B": "Tuyến giáp",
+      "C": "Tuyến tụy",
+      "D": "Tuyến trên thận"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 29,
+    "category": "Sinh học - Sinh thái học",
+    "question": "Tập hợp các cá thể cùng loài, cùng sinh sống trong một khoảng không gian xác định, vào một thời điểm nhất định và có khả năng sinh sản tạo ra thế hệ mới được gọi là gì?",
+    "options": {
+      "A": "Quần xã sinh vật",
+      "B": "Quần thể sinh vật",
+      "C": "Hệ sinh thái",
+      "D": "Sinh quyển"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 30,
+    "category": "Sinh học - Sinh thái học",
+    "question": "Trong một chuỗi thức ăn của hệ sinh thái, sinh vật sản xuất thường là nhóm sinh vật nào?",
+    "options": {
+      "A": "Động vật ăn cỏ",
+      "B": "Động vật ăn thịt",
+      "C": "Thực vật có khả năng quang hợp",
+      "D": "Nấm và vi khuẩn phân giải"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 31,
+    "category": "Hóa học - Biến đổi vật lý và hóa học",
+    "question": "Hiện tượng nào sau đây thuộc loại biến đổi hóa học?",
+    "options": {
+      "A": "Nước lỏng đông đặc thành nước đá",
+      "B": "Hòa tan muối ăn vào nước tạo dung dịch nước muối",
+      "C": "Đinh sắt để lâu ngày trong không khí ẩm bị gỉ sét",
+      "D": "Uốn cong một thanh sắt"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 32,
+    "category": "Hóa học - Tỉ khối chất khí",
+    "question": "Khí carbon dioxide (CO2, M = 44) nặng hay nhẹ hơn không khí (M ≈ 29) bao nhiêu lần?",
+    "options": {
+      "A": "Nặng hơn khoảng 1,52 lần",
+      "B": "Nhẹ hơn khoảng 1,52 lần",
+      "C": "Nặng hơn khoảng 2,2 lần",
+      "D": "Nhẹ hơn khoảng 2,2 lần"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 33,
+    "category": "Hóa học - Độ tan và Nồng độ",
+    "question": "Khi tăng nhiệt độ của nước, độ tan của hầu hết các chất khí trong nước sẽ thay đổi như thế nào?",
+    "options": {
+      "A": "Tăng lên",
+      "B": "Giảm đi",
+      "C": "Không thay đổi",
+      "D": "Tăng lên rồi giảm xuống"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 34,
+    "category": "Hóa học - Tốc độ phản ứng",
+    "question": "Vì sao khi chẻ nhỏ củi trước khi đun thì củi lại cháy nhanh và mạnh hơn so với để cả thanh lớn?",
+    "options": {
+      "A": "Vì làm tăng nhiệt độ của phản ứng",
+      "B": "Vì làm tăng diện tích tiếp xúc giữa củi và khí oxygen",
+      "C": "Vì tạo ra chất xúc tác cho quá trình cháy",
+      "D": "Vì làm tăng nồng độ khí carbon dioxide"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 35,
+    "category": "Hóa học - Acid",
+    "question": "Acid có trong dịch vị dạ dày của người giúp hỗ trợ tiêu hóa thức ăn là acid nào?",
+    "options": {
+      "A": "Sulfuric acid (H2SO4)",
+      "B": "Nitric acid (HNO3)",
+      "C": "Hydrochloric acid (HCl)",
+      "D": "Acetic acid (CH3COOH)"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 36,
+    "category": "Hóa học - Base",
+    "question": "Khi nhỏ dung dịch phenolphthalein không màu vào dung dịch sodium hydroxide (NaOH), dung dịch sẽ chuyển sang màu gì?",
+    "options": {
+      "A": "Màu xanh",
+      "B": "Màu đỏ (hoặc hồng)",
+      "C": "Màu vàng",
+      "D": "Không đổi màu"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 37,
+    "category": "Hóa học - Oxide",
+    "question": "Khí nào sau đây là nguyên nhân chính gây ra hiện tượng mưa acid?",
+    "options": {
+      "A": "SO2 và NO2",
+      "B": "CO và CH4",
+      "C": "O2 và N2",
+      "D": "H2 và He"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 38,
+    "category": "Hóa học - Muối",
+    "question": "Muối nào sau đây được dùng làm bột nở trong chế biến thực phẩm (làm bánh)?",
+    "options": {
+      "A": "CaCO3",
+      "B": "NaCl",
+      "C": "NaHCO3",
+      "D": "CuSO4"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 39,
+    "category": "Vật lý - Khối lượng riêng",
+    "question": "Để xác định khối lượng riêng của một vật rắn không thấm nước có hình dạng bất kỳ, ta cần dùng dụng cụ đo nào?",
+    "options": {
+      "A": "Thước kẻ và nhiệt kế",
+      "B": "Cân và bình chia độ",
+      "C": "Lực kế và đồng hồ bấm giây",
+      "D": "Ampe kế và vôn kế"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 40,
+    "category": "Vật lý - Áp suất chất rắn",
+    "question": "Tại sao lưỡi dao, lưỡi kéo thường được mài thật sắc (mỏng)?",
+    "options": {
+      "A": "Để giảm diện tích bị ép, từ đó tăng áp suất tác dụng lên vật cần cắt",
+      "B": "Để tăng diện tích bị ép, từ đó giảm áp suất tác dụng lên vật cần cắt",
+      "C": "Để giảm khối lượng của dao, kéo",
+      "D": "Để giảm lực ma sát khi cắt"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 41,
+    "category": "Vật lý - Áp suất khí quyển",
+    "question": "Càng lên cao so với mực nước biển, áp suất khí quyển thay đổi như thế nào?",
+    "options": {
+      "A": "Càng tăng",
+      "B": "Càng giảm",
+      "C": "Không đổi",
+      "D": "Tăng ở tầng đối lưu rồi giảm"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 42,
+    "category": "Vật lý - Lực đẩy Archimedes",
+    "question": "Độ lớn của lực đẩy Archimedes tác dụng lên một vật nhúng trong chất lỏng bằng đại lượng nào sau đây?",
+    "options": {
+      "A": "Trọng lượng của vật",
+      "B": "Trọng lượng của phần chất lỏng bị vật chiếm chỗ",
+      "C": "Trọng lượng của toàn bộ chất lỏng trong bình",
+      "D": "Khối lượng riêng của chất lỏng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 43,
+    "category": "Vật lý - Moment lực",
+    "question": "Khi dùng cờ-lê để vặn một chiếc bu-lông bị chặt, người ta thường cầm vào vị trí nào của cờ-lê để dễ vặn nhất?",
+    "options": {
+      "A": "Cầm sát đầu ngàm kẹp bu-lông",
+      "B": "Cầm ở chính giữa thân cờ-lê",
+      "C": "Cầm ở đầu cuối cán cờ-lê (xa trục quay nhất)",
+      "D": "Cầm ở bất kỳ vị trí nào cũng như nhau"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 44,
+    "category": "Vật lý - Điện học",
+    "question": "Hai vật nhiễm điện cùng loại khi đặt gần nhau thì tương tác với nhau như thế nào?",
+    "options": {
+      "A": "Hút nhau",
+      "B": "Đẩy nhau",
+      "C": "Không tương tác",
+      "D": "Lúc hút lúc đẩy"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 45,
+    "category": "Vật lý - Mạch điện",
+    "question": "Dụng cụ nào được mắc nối tiếp với thiết bị điện trong mạch để đo cường độ dòng điện chạy qua thiết bị đó?",
+    "options": {
+      "A": "Vôn kế",
+      "B": "Ampe kế",
+      "C": "Nhiệt kế",
+      "D": "Công tắc"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 46,
+    "category": "Vật lý - Tác dụng của dòng điện",
+    "question": "Tác dụng nào của dòng điện được ứng dụng trong kỹ thuật mạ điện (mạ vàng, mạ bạc lên đồ trang sức)?",
+    "options": {
+      "A": "Tác dụng nhiệt",
+      "B": "Tác dụng từ",
+      "C": "Tác dụng hóa học",
+      "D": "Tác dụng sinh lý"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 47,
+    "category": "Vật lý - Năng lượng nhiệt",
+    "question": "Nhiệt năng của một vật là tổng động năng của các phân tử cấu tạo nên vật. Khi nhiệt độ của vật tăng thì nhiệt năng của vật thay đổi ra sao?",
+    "options": {
+      "A": "Giảm đi",
+      "B": "Tăng lên",
+      "C": "Không đổi",
+      "D": "Bằng không"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 48,
+    "category": "Vật lý - Truyền nhiệt",
+    "question": "Sự truyền nhiệt năng nhờ tạo thành các dòng chất lỏng hoặc chất khí di chuyển thành vòng (lạnh chìm xuống, nóng nổi lên) được gọi là gì?",
+    "options": {
+      "A": "Dẫn nhiệt",
+      "B": "Đối lưu",
+      "C": "Bức xạ nhiệt",
+      "D": "Phản xạ nhiệt"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 49,
+    "category": "Vật lý - Sự nở vì nhiệt",
+    "question": "Tại sao giữa hai thanh ray đường sắt người ta luôn để chừa một khe hở nhỏ?",
+    "options": {
+      "A": "Để tiết kiệm vật liệu làm đường ray",
+      "B": "Để thoát nước mưa dễ dàng",
+      "C": "Để tránh thanh ray bị cong vênh khi nở ra vì nhiệt vào mùa hè",
+      "D": "Để giảm tiếng ồn khi tàu chạy qua"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 50,
+    "category": "Sinh học - Hệ vận động",
+    "question": "Bộ phận nào nối các xương với nhau tại khớp động, giúp khớp hoạt động linh hoạt và vững chắc?",
+    "options": {
+      "A": "Dây chằng",
+      "B": "Tủy xương",
+      "C": "Màng xương",
+      "D": "Sợi cơ"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 51,
+    "category": "Sinh học - Dinh dưỡng và Tiêu hóa",
+    "question": "Chất dinh dưỡng được hấp thụ chủ yếu qua thành của cơ quan nào trong ống tiêu hóa ở người?",
+    "options": {
+      "A": "Dạ dày",
+      "B": "Ruột non",
+      "C": "Ruột già",
+      "D": "Thực quản"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 52,
+    "category": "Sinh học - Tuần hoàn máu",
+    "question": "Tế bào máu nào có chức năng tham gia vào quá trình đông máu, giúp bảo vệ cơ thể khỏi mất máu khi bị thương?",
+    "options": {
+      "A": "Hồng cầu",
+      "B": "Bạch cầu",
+      "C": "Tiểu cầu",
+      "D": "Huyết tương"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 53,
+    "category": "Sinh học - Hệ hô hấp",
+    "question": "Cơ quan nào đóng vai trò ngăn không cho thức ăn lọt vào đường dẫn khí khi ta nuốt?",
+    "options": {
+      "A": "Lưỡi gà",
+      "B": "Nắp thanh quản",
+      "C": "Dây thanh âm",
+      "D": "Vách mũi"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 54,
+    "category": "Sinh học - Hệ bài tiết",
+    "question": "Sản phẩm thải chủ yếu được thận lọc ra khỏi máu và thải ra ngoài qua nước tiểu là chất gì?",
+    "options": {
+      "A": "Khí carbon dioxide",
+      "B": "Urea, uric acid và các chất dư thừa",
+      "C": "Tinh bột và protein",
+      "D": "Khí oxygen"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 55,
+    "category": "Sinh học - Môi trường trong cơ thể",
+    "question": "Môi trường trong cơ thể người bao gồm máu, nước mô và thành phần nào sau đây?",
+    "options": {
+      "A": "Dịch mật",
+      "B": "Bạch huyết",
+      "C": "Nước tiểu",
+      "D": "Dịch vị"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 56,
+    "category": "Sinh học - Hệ thần kinh",
+    "question": "Bộ phận nào của hệ thần kinh trung ương giữ vai trò điều hòa, phối hợp các cử động phức tạp và giữ thăng bằng cho cơ thể?",
+    "options": {
+      "A": "Đại não",
+      "B": "Tiểu não",
+      "C": "Trụ não",
+      "D": "Tủy sống"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 57,
+    "category": "Sinh học - Giác quan",
+    "question": "Cơ quan thụ cảm thính giác nằm ở bộ phận nào của tai?",
+    "options": {
+      "A": "Màng nhĩ",
+      "B": "Chuỗi xương tai",
+      "C": "Ốc tai (tai trong)",
+      "D": "Vành tai"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 58,
+    "category": "Sinh học - Hệ sinh dục",
+    "question": "Quá trình tinh trùng kết hợp với trứng tạo thành hợp tử thường diễn ra ở vị trí nào trong hệ sinh dục nữ?",
+    "options": {
+      "A": "Buồng trứng",
+      "B": "Ống dẫn trứng (vòi trứng)",
+      "C": "Tử cung",
+      "D": "Âm đạo"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 59,
+    "category": "Sinh học - Sinh thái học",
+    "question": "Các nhân tố sinh thái như ánh sáng, nhiệt độ, độ ẩm, không khí được xếp vào nhóm nhân tố nào?",
+    "options": {
+      "A": "Nhân tố hữu sinh",
+      "B": "Nhân tố vô sinh",
+      "C": "Nhân tố con người",
+      "D": "Nhân tố giới hạn"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 60,
+    "category": "Sinh học - Bảo vệ môi trường",
+    "question": "Biện pháp nào sau đây góp phần quan trọng nhất trong việc bảo vệ đa dạng sinh học và cân bằng tự nhiên?",
+    "options": {
+      "A": "Khai thác triệt để rừng nguyên sinh để lấy gỗ",
+      "B": "Xây dựng các khu bảo tồn thiên nhiên, vườn quốc gia và chống săn bắt trái phép",
+      "C": "Nhập nội ồ ạt các loài sinh vật ngoại lai",
+      "D": "Sử dụng nhiều thuốc trừ sâu hóa học trong nông nghiệp"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 61,
+    "category": "Hóa học - Khái niệm mol",
+    "question": "Số Avogadro ($N_A$) cho biết số nguyên tử hoặc phân tử có trong 1 mol chất và có giá trị xấp xỉ bằng bao nhiêu?",
+    "options": {
+      "A": "6,022 × 10²²",
+      "B": "6,022 × 10²³",
+      "C": "6,022 × 10²⁴",
+      "D": "3,011 × 10²³"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 62,
+    "category": "Hóa học - Cân bằng phương trình hóa học",
+    "question": "Trong phương trình hóa học: $2Al + 3H_2SO_4 \\rightarrow Al_2(SO_4)_3 + xH_2$. Hệ số $x$ thích hợp là bao nhiêu?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "6"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 63,
+    "category": "Hóa học - Nồng độ dung dịch",
+    "question": "Nồng độ mol ($C_M$) của một dung dịch cho biết đại lượng nào sau đây?",
+    "options": {
+      "A": "Số gam chất tan có trong 1 lít dung dịch",
+      "B": "Số mol chất tan có trong 1 lít dung dịch",
+      "C": "Số mol chất tan có trong 100 gam dung dịch",
+      "D": "Số gam chất tan có trong 1 lít nước"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 64,
+    "category": "Hóa học - Tốc độ phản ứng",
+    "question": "Việc bảo quản thực phẩm trong tủ lạnh giúp thức ăn lâu bị ôi thiu là do đã làm thay đổi yếu tố nào của phản ứng phân hủy?",
+    "options": {
+      "A": "Giảm diện tích tiếp xúc",
+      "B": "Giảm nồng độ chất tham gia",
+      "C": "Hạ thấp nhiệt độ để làm chậm tốc độ phản ứng",
+      "D": "Loại bỏ hoàn toàn chất xúc tác"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 65,
+    "category": "Hóa học - Acid",
+    "question": "Khi pha loãng dung dịch sulfuric acid ($H_2SO_4$) đặc, thao tác nào sau đây là đúng và an toàn nhất?",
+    "options": {
+      "A": "Rót nhanh nước vào acid đặc và khuấy đều",
+      "B": "Rót từ từ acid đặc vào nước và khuấy nhẹ bằng đũa thủy tinh",
+      "C": "Đổ đồng thời cả nước và acid vào cốc cùng lúc",
+      "D": "Đun nóng nước trước rồi mới đổ acid vào"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 66,
+    "category": "Hóa học - Base",
+    "question": "Base nào sau đây tan tốt trong nước tạo thành dung dịch kiềm?",
+    "options": {
+      "A": "Cu(OH)₂",
+      "B": "Fe(OH)₃",
+      "C": "KOH",
+      "D": "Mg(OH)₂"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 67,
+    "category": "Hóa học - Oxide",
+    "question": "Chất rắn màu trắng nào thường được dùng để khử chua đất trồng trọt trong nông nghiệp (vôi sống)?",
+    "options": {
+      "A": "CaO",
+      "B": "MgO",
+      "C": "ZnO",
+      "D": "Fe₂O₃"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 68,
+    "category": "Hóa học - Muối",
+    "question": "Muối nào sau đây không tan trong nước và thường tạo thành kết tủa trắng trong các phản ứng nhận biết?",
+    "options": {
+      "A": "Na₂SO₄",
+      "B": "KNO₃",
+      "C": "BaSO₄",
+      "D": "CuCl₂"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 69,
+    "category": "Vật lý - Khối lượng riêng",
+    "question": "Khối lượng riêng của nước tinh khiết ở khoảng 4°C có giá trị bằng bao nhiêu?",
+    "options": {
+      "A": "100 kg/m³",
+      "B": "1000 kg/m³",
+      "C": "10000 kg/m³",
+      "D": "800 kg/m³"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 70,
+    "category": "Vật lý - Áp suất chất rắn",
+    "question": "Đơn vị của áp suất trong hệ SI là Pascal (Pa). 1 Pa có giá trị bằng bao nhiêu?",
+    "options": {
+      "A": "1 N.m²",
+      "B": "1 N/m²",
+      "C": "1 kg/m²",
+      "D": "1 N/cm²"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 71,
+    "category": "Vật lý - Áp suất khí quyển",
+    "question": "Vì sao khi uống sữa hộp bằng ống hút, ta phải hút bớt không khí trong ống ra thì sữa mới dâng lên miệng?",
+    "options": {
+      "A": "Do lực hút của miệng kéo trực tiếp chất lỏng lên",
+      "B": "Do áp suất không khí bên ngoài lớn hơn áp suất bên trong ống hút nên đẩy sữa lên",
+      "C": "Do lực đẩy Archimedes của sữa tăng lên",
+      "D": "Do sữa tự nở ra khi gặp không khí"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 72,
+    "category": "Vật lý - Lực đẩy Archimedes",
+    "question": "Công thức tính độ lớn lực đẩy Archimedes tác dụng lên vật nhúng trong chất lỏng là gì?",
+    "options": {
+      "A": "$F_A = d \\cdot V$",
+      "B": "$F_A = d / V$",
+      "C": "$F_A = D \\cdot V$",
+      "D": "$F_A = P \\cdot V$"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 73,
+    "category": "Vật lý - Đòn bẩy",
+    "question": "Khi sử dụng chiếc kéo cắt kim loại (như kéo cắt tôn), người ta thiết kế tay cầm rất dài và lưỡi kéo rất ngắn nhằm mục đích gì?",
+    "options": {
+      "A": "Để được lợi về đường đi",
+      "B": "Để được lợi về lực tác dụng lên vật cần cắt",
+      "C": "Để giảm trọng lượng của chiếc kéo",
+      "D": "Để giảm ma sát giữa hai lưỡi kéo"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 74,
+    "category": "Vật lý - Điện học",
+    "question": "Vật liệu nào sau đây là chất cách điện ở điều kiện bình thường?",
+    "options": {
+      "A": "Dây đồng",
+      "B": "Nước muối",
+      "C": "Nhựa PVC",
+      "D": "Ruột bút chì (than chì)"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 75,
+    "category": "Vật lý - Mạch điện",
+    "question": "Trong sơ đồ mạch điện, dụng cụ nào dùng để đo hiệu điện thế giữa hai đầu một bóng đèn và được mắc song song với bóng đèn đó?",
+    "options": {
+      "A": "Ampe kế",
+      "B": "Vôn kế",
+      "C": "Biến trở",
+      "D": "Cầu chì"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 76,
+    "category": "Vật lý - An toàn điện",
+    "question": "Thiết bị nào được mắc nối tiếp vào mạch điện gia đình để tự động ngắt mạch khi dòng điện tăng quá mức cho phép (quá tải hoặc đoản mạch)?",
+    "options": {
+      "A": "Công tắc hai cực",
+      "B": "Cầu chì hoặc aptomat (CB)",
+      "C": "Ổ cắm điện",
+      "D": "Bóng đèn sợi đốt"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 77,
+    "category": "Vật lý - Nhiệt học",
+    "question": "Thang nhiệt độ Celsius lấy nhiệt độ của nước đá đang tan ở áp suất tiêu chuẩn làm mốc bao nhiêu độ?",
+    "options": {
+      "A": "0°C",
+      "B": "32°C",
+      "C": "100°C",
+      "D": "273°C"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 78,
+    "category": "Vật lý - Truyền nhiệt",
+    "question": "Tại sao vào mùa hè, người ta thường thích mặc quần áo có màu sáng (như màu trắng) hơn quần áo màu tối?",
+    "options": {
+      "A": "Vì vật màu sáng dẫn nhiệt tốt hơn",
+      "B": "Vì vật màu sáng hấp thụ các tia nhiệt kém hơn vật màu tối",
+      "C": "Vì vật màu sáng tạo ra dòng đối lưu mạnh hơn",
+      "D": "Vì vật màu sáng không cho không khí đi qua"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 79,
+    "category": "Vật lý - Sự nở vì nhiệt",
+    "question": "Khi đun nóng một quả cầu bằng đồng thì đại lượng nào sau đây của quả cầu sẽ giảm đi?",
+    "options": {
+      "A": "Thể tích của quả cầu",
+      "B": "Khối lượng của quả cầu",
+      "C": "Khối lượng riêng của quả cầu",
+      "D": "Nhiệt năng của quả cầu"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 80,
+    "category": "Sinh học - Hệ vận động",
+    "question": "Xương dài ra được là nhờ sự phân chia của các tế bào ở bộ phận nào?",
+    "options": {
+      "A": "Màng xương",
+      "B": "Sụn tăng trưởng (đầu xương)",
+      "C": "Tủy đỏ xương",
+      "D": "Mô xương cứng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 81,
+    "category": "Sinh học - Dinh dưỡng và Tiêu hóa",
+    "question": "Dịch mật do gan tiết ra và dự trữ ở túi mật có vai trò gì trong quá trình tiêu hóa ở ruột non?",
+    "options": {
+      "A": "Phân giải trực tiếp protein thành amino acid",
+      "B": "Nhũ tương hóa lipid (chất béo) thành các giọt nhỏ để enzyme lipase dễ phân giải",
+      "C": "Biến đổi tinh bột thành đường glucose",
+      "D": "Tiêu diệt toàn bộ vi khuẩn có lợi trong ruột"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 82,
+    "category": "Sinh học - Tuần hoàn máu",
+    "question": "Trong hệ tuần hoàn người, loại mạch máu nào dẫn máu từ tim đi đến các cơ quan trong cơ thể?",
+    "options": {
+      "A": "Động mạch",
+      "B": "Tĩnh mạch",
+      "C": "Mao mạch",
+      "D": "Mạch bạch huyết"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 83,
+    "category": "Sinh học - Hệ hô hấp",
+    "question": "Khí độc nào có trong khói thuốc lá và khí thải động cơ có khả năng kết hợp rất bền vững với hemoglobin trong hồng cầu, làm giảm khả năng vận chuyển oxygen của máu?",
+    "options": {
+      "A": "Carbon dioxide ($CO_2$)",
+      "B": "Carbon monoxide ($CO$)",
+      "C": "Nitrogen ($N_2$)",
+      "D": "Oxygen ($O_2$)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 84,
+    "category": "Sinh học - Da và Điều hòa thân nhiệt",
+    "question": "Cấu tạo của da người gồm 3 lớp theo thứ tự từ ngoài vào trong là gì?",
+    "options": {
+      "A": "Lớp bì, lớp biểu bì, lớp mỡ dưới da",
+      "B": "Lớp biểu bì, lớp bì, lớp mỡ dưới da",
+      "C": "Lớp mỡ dưới da, lớp bì, lớp biểu bì",
+      "D": "Lớp biểu bì, lớp mỡ dưới da, lớp bì"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 85,
+    "category": "Sinh học - Hệ thần kinh",
+    "question": "Phản xạ nào sau đây là phản xạ có điều kiện (hình thành trong đời sống qua học tập, rèn luyện)?",
+    "options": {
+      "A": "Rụt tay lại ngay khi vô tình chạm phải vật nóng",
+      "B": "Tiết nước bọt khi nhìn thấy quả chanh chua",
+      "C": "Hắt hơi khi có bụi bay vào mũi",
+      "D": "Trẻ sơ sinh khóc khi mới chào đời"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 86,
+    "category": "Sinh học - Giác quan",
+    "question": "Bộ phận nào ở mắt người có khả năng điều tiết (phồng lên hoặc dẹt xuống) để ảnh của vật luôn hiện rõ trên võng mạc?",
+    "options": {
+      "A": "Giác mạc",
+      "B": "Thể thủy tinh",
+      "C": "Con ngươi (đồng tử)",
+      "D": "Màng cứng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 87,
+    "category": "Sinh học - Hệ nội tiết",
+    "question": "Thiếu nguyên tố khoáng nào trong khẩu phần ăn hằng ngày sẽ khiến tuyến giáp hoạt động mạnh để cố gắng tổng hợp hormone, gây ra bệnh bướu cổ?",
+    "options": {
+      "A": "Sắt (Fe)",
+      "B": "Iodine (Iốt)",
+      "C": "Canxi (Ca)",
+      "D": "Kẽm (Zn)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 88,
+    "category": "Sinh học - Sinh thái học",
+    "question": "Mối quan hệ giữa chim sáo đậu trên lưng trâu rừng để bắt ve rận làm thức ăn (chim có thức ăn, trâu sạch ký sinh trùng) thuộc mối quan hệ sinh thái nào?",
+    "options": {
+      "A": "Cộng sinh",
+      "B": "Hợp tác",
+      "C": "Hội sinh",
+      "D": "Ký sinh"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 89,
+    "category": "Sinh học - Hệ sinh thái",
+    "question": "Trong một lưới thức ăn, sinh vật nào đóng vai trò phân giải xác chết và chất thải hữu cơ thành các chất vô cơ trả lại cho môi trường?",
+    "options": {
+      "A": "Thực vật xanh",
+      "B": "Động vật ăn thịt bậc cao",
+      "C": "Vi khuẩn hoại sinh và nấm",
+      "D": "Động vật ăn thực vật"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 90,
+    "category": "Sinh học - Bảo vệ môi trường",
+    "question": "Hiện tượng hiệu ứng nhà kính gia tăng làm Trái Đất nóng lên chủ yếu do sự tích tụ quá mức của khí nào trong khí quyển từ hoạt động đốt nhiên liệu hóa thạch?",
+    "options": {
+      "A": "Khí oxygen ($O_2$)",
+      "B": "Khí carbon dioxide ($CO_2$)",
+      "C": "Khí nitrogen ($N_2$)",
+      "D": "Khí argon ($Ar$)"
+    },
+    "answer": "B"
+  }
+]
